@@ -3,12 +3,11 @@
 module Rusa
   module Grammar
     # Terminal symbols are matched by the generated tokenizer.
-    class TerminalSymbol
-      attr_reader :name, :pattern
-
+    class TerminalSymbol < Struct.new(:name, :pattern)
       def initialize(name, pattern)
-        @name = name.to_sym
-        @pattern = pattern.is_a?(String) ? Regexp.new(Regexp.escape(pattern)) : pattern
+        normalized_pattern = pattern.is_a?(String) ? Regexp.new(Regexp.escape(pattern)) : pattern
+        super(name.to_sym, normalized_pattern)
+        freeze
       end
 
       def terminal?
@@ -30,11 +29,10 @@ module Rusa
     end
 
     # Nonterminal symbols are expanded by grammar productions.
-    class NonterminalSymbol
-      attr_reader :name
-
+    class NonterminalSymbol < Struct.new(:name)
       def initialize(name)
-        @name = name.to_sym
+        super(name.to_sym)
+        freeze
       end
 
       def terminal?
