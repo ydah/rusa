@@ -25,36 +25,26 @@ module Rusa
       # : () -> void
       def initialize: () -> void
 
-      # @rbs name: Symbol | String
-      # @rbs pattern: String | Regexp
-      # @rbs return: TerminalSymbol
-      def add_terminal: (Symbol | String name, String | Regexp pattern) -> TerminalSymbol
+      # : (Symbol | String, String | Regexp) -> TerminalSymbol
+      def add_terminal: (Symbol | String, String | Regexp) -> TerminalSymbol
 
-      # @rbs name: Symbol | String
-      # @rbs return: NonterminalSymbol
-      def add_nonterminal: (Symbol | String name) -> NonterminalSymbol
+      # : (Symbol | String) -> NonterminalSymbol
+      def add_nonterminal: (Symbol | String) -> NonterminalSymbol
 
-      # @rbs production: Production
-      # @rbs return: Production
-      def add_production: (Production production) -> Production
+      # : (Production) -> Production
+      def add_production: (Production) -> Production
 
-      # @rbs pattern: Regexp
-      # @rbs return: Regexp
-      def add_skip_pattern: (Regexp pattern) -> Regexp
+      # : (Regexp) -> Regexp
+      def add_skip_pattern: (Regexp) -> Regexp
 
-      # @rbs token: Symbol | String
-      # @rbs level: Integer
-      # @rbs associativity: Symbol
-      # @rbs return: Precedence
-      def set_precedence: (Symbol | String token, Integer level, Symbol associativity) -> Precedence
+      # : (Symbol | String, Integer, Symbol) -> Precedence
+      def set_precedence: (Symbol | String, Integer, Symbol) -> Precedence
 
-      # @rbs token: Symbol | String
-      # @rbs return: Precedence?
-      def precedence_for: (Symbol | String token) -> Precedence?
+      # : (Symbol | String) -> Precedence?
+      def precedence_for: (Symbol | String) -> Precedence?
 
-      # @rbs nonterminal: Symbol | String
-      # @rbs return: Array[Production]
-      def productions_for: (Symbol | String nonterminal) -> Array[Production]
+      # : (Symbol | String) -> Array[Production]
+      def productions_for: (Symbol | String) -> Array[Production]
 
       # : () -> self
       def augment!: () -> self
@@ -71,13 +61,11 @@ module Rusa
       # : () -> Hash[Symbol, TerminalSymbol | NonterminalSymbol]
       def symbols: () -> Hash[Symbol, TerminalSymbol | NonterminalSymbol]
 
-      # @rbs name: Symbol | String
-      # @rbs return: bool
-      def terminal?: (Symbol | String name) -> bool
+      # : (Symbol | String) -> bool
+      def terminal?: (Symbol | String) -> bool
 
-      # @rbs name: Symbol | String
-      # @rbs return: bool
-      def nonterminal?: (Symbol | String name) -> bool
+      # : (Symbol | String) -> bool
+      def nonterminal?: (Symbol | String) -> bool
 
       # : () -> String
       def dump: () -> String

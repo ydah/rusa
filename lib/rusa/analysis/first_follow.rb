@@ -11,8 +11,7 @@ module Rusa
       attr_reader :first_sets #: Hash[Symbol, Set[Symbol]]
       attr_reader :follow_sets #: Hash[Symbol, Set[Symbol]]
 
-      # @rbs grammar: Grammar::Grammar
-      # @rbs return: void
+      #: (Grammar::Grammar) -> void
       def initialize(grammar)
         @grammar = grammar
         @first_sets = {} #: Hash[Symbol, Set[Symbol]]
@@ -22,8 +21,7 @@ module Rusa
         compute_follow_sets
       end
 
-      # @rbs symbols: Array[Symbol]
-      # @rbs return: Set[Symbol]
+      #: (Array[Symbol]) -> Set[Symbol]
       def first_of_sequence(symbols)
         return Set[EMPTY] if symbols.empty?
 

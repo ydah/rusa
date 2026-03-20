@@ -157,12 +157,7 @@ module Rusa
         end
       RUBY
 
-      # @rbs grammar: Grammar::Grammar
-      # @rbs lalr_table: Analysis::LALRTable
-      # @rbs class_name: String
-      # @rbs compact: bool
-      # @rbs line_tracking: bool
-      # @rbs return: void
+      #: (Grammar::Grammar, Analysis::LALRTable, ?class_name: String, ?compact: bool, ?line_tracking: bool) -> void
       def initialize(grammar, lalr_table, class_name: "Parser", compact: false, line_tracking: true)
         @grammar = grammar
         @table = lalr_table
@@ -228,8 +223,7 @@ module Rusa
         grammar.skip_patterns
       end
 
-      # @rbs object: Object
-      # @rbs return: String
+      #: (Object) -> String
       def serialize(object)
         return object.inspect unless compact
 
@@ -237,8 +231,7 @@ module Rusa
         "Marshal.load(Base64.decode64(#{encoded.inspect}))"
       end
 
-      # @rbs object: Object
-      # @rbs return: Object
+      #: (Object) -> Object
       def plain_object(object)
         case object
         when Hash
@@ -263,8 +256,7 @@ module Rusa
         end.join("\n")
       end
 
-      # @rbs source: String?
-      # @rbs return: String?
+      #: (String?) -> String?
       def normalize_action_source(source)
         return nil unless source
         return source if source.lstrip.start_with?("lambda", "->", "proc")

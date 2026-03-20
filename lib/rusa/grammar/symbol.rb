@@ -7,9 +7,7 @@ module Rusa
       attr_reader :name #: Symbol
       attr_reader :pattern #: Regexp
 
-      # @rbs name: Symbol | String
-      # @rbs pattern: String | Regexp
-      # @rbs return: void
+      #: (Symbol | String, String | Regexp) -> void
       def initialize(name, pattern)
         @name = name.to_sym
         @pattern = pattern.is_a?(String) ? Regexp.new(Regexp.escape(pattern)) : pattern
@@ -26,8 +24,7 @@ module Rusa
         false
       end
 
-      # @rbs other: Object
-      # @rbs return: bool
+      #: (Object) -> bool
       def ==(other)
         other.is_a?(self.class) && other.name == name
       end
@@ -43,8 +40,7 @@ module Rusa
     class NonterminalSymbol
       attr_reader :name #: Symbol
 
-      # @rbs name: Symbol | String
-      # @rbs return: void
+      #: (Symbol | String) -> void
       def initialize(name)
         @name = name.to_sym
         freeze
@@ -60,8 +56,7 @@ module Rusa
         true
       end
 
-      # @rbs other: Object
-      # @rbs return: bool
+      #: (Object) -> bool
       def ==(other)
         other.is_a?(self.class) && other.name == name
       end

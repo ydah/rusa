@@ -9,70 +9,54 @@ module Rusa
       # : () -> void
       def initialize: () -> void
 
-      # @rbs name: Symbol | String
-      # @rbs pattern: String | Regexp
-      # @rbs return: TerminalSymbol
-      def token: (Symbol | String name, String | Regexp pattern) -> TerminalSymbol
+      # : (Symbol | String, String | Regexp) -> TerminalSymbol
+      def token: (Symbol | String, String | Regexp) -> TerminalSymbol
 
-      # @rbs pattern: Regexp
-      # @rbs return: Regexp
-      def skip: (Regexp pattern) -> Regexp
+      # : (Regexp) -> Regexp
+      def skip: (Regexp) -> Regexp
 
-      # @rbs *tokens: Symbol | String
-      # @rbs return: Array[Symbol | String]
-      def left: (*Symbol | String tokens) -> Array[Symbol | String]
+      # : (*Symbol | String) -> Array[Symbol | String]
+      def left: (*Symbol | String) -> Array[Symbol | String]
 
-      # @rbs *tokens: Symbol | String
-      # @rbs return: Array[Symbol | String]
-      def right: (*Symbol | String tokens) -> Array[Symbol | String]
+      # : (*Symbol | String) -> Array[Symbol | String]
+      def right: (*Symbol | String) -> Array[Symbol | String]
 
-      # @rbs *tokens: Symbol | String
-      # @rbs return: Array[Symbol | String]
-      def nonassoc: (*Symbol | String tokens) -> Array[Symbol | String]
+      # : (*Symbol | String) -> Array[Symbol | String]
+      def nonassoc: (*Symbol | String) -> Array[Symbol | String]
 
-      # @rbs symbol: Symbol | String
-      # @rbs return: NonterminalSymbol
-      def start: (Symbol | String symbol) -> NonterminalSymbol
+      # : (Symbol | String) -> NonterminalSymbol
+      def start: (Symbol | String) -> NonterminalSymbol
 
-      # @rbs name: Symbol | String
-      # @rbs &block: ?() -> void
-      # @rbs return: void
-      def rule: (Symbol | String name) ?{ () -> void } -> void
+      # : (Symbol | String) { (self) [self: self] -> void } -> void
+      def rule: (Symbol | String) { (self) [self: self] -> void } -> void
 
-      # @rbs *symbols: Symbol | String
-      # @rbs &action: ?(*Object) -> Object
-      # @rbs return: AltBuilder
-      def alt: (*Symbol | String symbols) ?{ (*Object) -> Object } -> AltBuilder
+      # : (*Symbol | String) -> AltBuilder
+      # : (*Symbol | String) { (*Object) -> Object } -> AltBuilder
+      def alt: (*Symbol | String) -> AltBuilder
+             | (*Symbol | String) { (*Object) -> Object } -> AltBuilder
 
       private
 
-      # @rbs associativity: Symbol
-      # @rbs tokens: Array[Symbol | String]
-      # @rbs return: Array[Symbol | String]
-      def register_precedence: (Symbol associativity, Array[Symbol | String] tokens) -> Array[Symbol | String]
+      # : (Symbol, Array[Symbol | String]) -> Array[Symbol | String]
+      def register_precedence: (Symbol, Array[Symbol | String]) -> Array[Symbol | String]
 
-      # @rbs pattern: String | Regexp
-      # @rbs return: Regexp
-      def normalize_token_pattern: (String | Regexp pattern) -> Regexp
+      # : (String | Regexp) -> Regexp
+      def normalize_token_pattern: (String | Regexp) -> Regexp
 
-      # @rbs pattern: Regexp
-      # @rbs return: Regexp
-      def anchor_regexp: (Regexp pattern) -> Regexp
+      # : (Regexp) -> Regexp
+      def anchor_regexp: (Regexp) -> Regexp
     end
 
     # AltBuilder allows precedence and source overrides to be chained from alt.
     class AltBuilder
-      # @rbs production: Production
-      # @rbs return: void
-      def initialize: (Production production) -> void
+      # : (Production) -> void
+      def initialize: (Production) -> void
 
-      # @rbs token: Symbol | String
-      # @rbs return: self
-      def prec: (Symbol | String token) -> self
+      # : (Symbol | String) -> self
+      def prec: (Symbol | String) -> self
 
-      # @rbs source: String
-      # @rbs return: self
-      def action: (String source) -> self
+      # : (String) -> self
+      def action: (String) -> self
     end
   end
 end

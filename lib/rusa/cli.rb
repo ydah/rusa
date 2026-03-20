@@ -5,8 +5,7 @@ require "optparse"
 module Rusa
   # CLI wires grammar loading, table generation, and code output.
   class CLI
-    # @rbs argv: Array[String]
-    # @rbs return: Integer
+    #: (Array[String]) -> Integer
     def run(argv)
       command = argv.shift
 
@@ -25,8 +24,7 @@ module Rusa
 
     private
 
-    # @rbs argv: Array[String]
-    # @rbs return: Integer
+    #: (Array[String]) -> Integer
     def generate(argv)
       options = { compact: false, line_tracking: true, verbose: false }
       parser = OptionParser.new do |opts|
@@ -56,8 +54,7 @@ module Rusa
       0
     end
 
-    # @rbs argv: Array[String]
-    # @rbs return: Integer
+    #: (Array[String]) -> Integer
     def report(argv)
       grammar_file = argv.first or raise ArgumentError, "grammar file is required"
       grammar, table = build(grammar_file)
@@ -81,8 +78,7 @@ module Rusa
       0
     end
 
-    # @rbs argv: Array[String]
-    # @rbs return: Integer
+    #: (Array[String]) -> Integer
     def check(argv)
       grammar_file = argv.first or raise ArgumentError, "grammar file is required"
       grammar, table = build(grammar_file)
@@ -92,16 +88,14 @@ module Rusa
       0
     end
 
-    # @rbs grammar_file: String
-    # @rbs return: [Grammar::Grammar, Analysis::LALRTable]
+    #: (String) -> [Grammar::Grammar, Analysis::LALRTable]
     def build(grammar_file)
       grammar = load_grammar(grammar_file)
       table = Analysis::LALRTable.new(grammar)
       [grammar, table]
     end
 
-    # @rbs path: String
-    # @rbs return: Grammar::Grammar
+    #: (String) -> Grammar::Grammar
     def load_grammar(path)
       source = File.read(path)
       result = TOPLEVEL_BINDING.eval(source, path)
@@ -110,15 +104,13 @@ module Rusa
       raise ArgumentError, "#{path} did not evaluate to a Rusa grammar"
     end
 
-    # @rbs grammar_file: String
-    # @rbs return: String
+    #: (String) -> String
     def default_output_path(grammar_file)
       base = File.basename(grammar_file, File.extname(grammar_file))
       "#{base}_parser.rb"
     end
 
-    # @rbs grammar_file: String
-    # @rbs return: String
+    #: (String) -> String
     def default_class_name(grammar_file)
       base = File.basename(grammar_file, File.extname(grammar_file))
       base.split(/[^a-zA-Z0-9]+/).reject(&:empty?).map(&:capitalize).join + "Parser"

@@ -11,12 +11,7 @@ module Rusa
       attr_accessor :context_precedence #: Symbol?
       attr_accessor :action_source #: String?
 
-      # @rbs lhs: Symbol | String
-      # @rbs rhs: Array[Symbol | String]
-      # @rbs action: Proc?
-      # @rbs context_precedence: Symbol | String?
-      # @rbs action_source: String?
-      # @rbs return: void
+      #: (Symbol | String, Array[Symbol | String], ?Proc?, ?context_precedence: Symbol | String?, ?action_source: String?) -> void
       def initialize(lhs, rhs, action = nil, context_precedence: nil, action_source: nil)
         @lhs = lhs.to_sym
         @rhs = rhs.map(&:to_sym).freeze
@@ -26,16 +21,14 @@ module Rusa
         @id = nil
       end
 
-      # @rbs grammar: Grammar
-      # @rbs return: Symbol?
+      #: (Grammar) -> Symbol?
       def precedence_token(grammar)
         return context_precedence if context_precedence
 
         rhs.reverse.find { |symbol| grammar.terminal?(symbol) }
       end
 
-      # @rbs grammar: Grammar
-      # @rbs return: Precedence?
+      #: (Grammar) -> Precedence?
       def precedence(grammar)
         token = precedence_token(grammar)
         token ? grammar.precedence_for(token) : nil

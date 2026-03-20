@@ -15,51 +15,25 @@ module Rusa
 
       attr_reader message: String
 
-      # @rbs state_id: Integer
-      # @rbs lookahead: Symbol
-      # @rbs existing_action: Shift | Reduce | Accept
-      # @rbs new_action: Shift | Reduce | Accept
-      # @rbs resolved_action: Shift | Reduce | Accept | nil
-      # @rbs message: String
-      # @rbs return: void
+      # : (state_id: Integer, lookahead: Symbol, existing_action: Shift | Reduce | Accept, new_action: Shift | Reduce | Accept, resolved_action: Shift | Reduce | Accept | nil, message: String) -> void
       def initialize: (state_id: Integer, lookahead: Symbol, existing_action: Shift | Reduce | Accept, new_action: Shift | Reduce | Accept, resolved_action: Shift | Reduce | Accept | nil, message: String) -> void
     end
 
     # ConflictResolver applies precedence and associativity rules to ACTION conflicts.
     class ConflictResolver
-      # @rbs existing_action: Shift | Reduce | Accept
-      # @rbs new_action: Shift | Reduce | Accept
-      # @rbs lookahead: Symbol
-      # @rbs grammar: Grammar::Grammar
-      # @rbs state_id: Integer
-      # @rbs productions_by_id: Hash[Integer?, Grammar::Production]
-      # @rbs return: [Shift | Reduce | Accept | nil, ConflictReport]
-      def resolve: (Shift | Reduce | Accept existing_action, Shift | Reduce | Accept new_action, Symbol lookahead, Grammar::Grammar grammar, state_id: Integer, productions_by_id: Hash[Integer?, Grammar::Production]) -> [ Shift | Reduce | Accept | nil, ConflictReport ]
+      # : (Shift | Reduce | Accept, Shift | Reduce | Accept, Symbol, Grammar::Grammar, state_id: Integer, productions_by_id: Hash[Integer?, Grammar::Production]) -> [Shift | Reduce | Accept | nil, ConflictReport]
+      def resolve: (Shift | Reduce | Accept, Shift | Reduce | Accept, Symbol, Grammar::Grammar, state_id: Integer, productions_by_id: Hash[Integer?, Grammar::Production]) -> [ Shift | Reduce | Accept | nil, ConflictReport ]
 
       private
 
-      # @rbs shift_action: Shift
-      # @rbs reduce_action: Reduce
-      # @rbs lookahead: Symbol
-      # @rbs grammar: Grammar::Grammar
-      # @rbs productions_by_id: Hash[Integer?, Grammar::Production]
-      # @rbs state_id: Integer
-      # @rbs return: ConflictReport
-      def resolve_shift_reduce: (Shift shift_action, Reduce reduce_action, Symbol lookahead, Grammar::Grammar grammar, Hash[Integer?, Grammar::Production] productions_by_id, Integer state_id) -> ConflictReport
+      # : (Shift, Reduce, Symbol, Grammar::Grammar, Hash[Integer?, Grammar::Production], Integer) -> ConflictReport
+      def resolve_shift_reduce: (Shift, Reduce, Symbol, Grammar::Grammar, Hash[Integer?, Grammar::Production], Integer) -> ConflictReport
 
-      # @rbs shift_action: Shift
-      # @rbs reduce_action: Reduce
-      # @rbs shift_precedence: Grammar::Precedence
-      # @rbs reduce_precedence: Grammar::Precedence
-      # @rbs return: [Shift | Reduce | nil, String]
-      def compare_precedences: (Shift shift_action, Reduce reduce_action, Grammar::Precedence shift_precedence, Grammar::Precedence reduce_precedence) -> [ Shift | Reduce | nil, String ]
+      # : (Shift, Reduce, Grammar::Precedence, Grammar::Precedence) -> [Shift | Reduce | nil, String]
+      def compare_precedences: (Shift, Reduce, Grammar::Precedence, Grammar::Precedence) -> [ Shift | Reduce | nil, String ]
 
-      # @rbs existing_action: Reduce
-      # @rbs new_action: Reduce
-      # @rbs lookahead: Symbol
-      # @rbs state_id: Integer
-      # @rbs return: ConflictReport
-      def resolve_reduce_reduce: (Reduce existing_action, Reduce new_action, Symbol lookahead, Integer state_id) -> ConflictReport
+      # : (Reduce, Reduce, Symbol, Integer) -> ConflictReport
+      def resolve_reduce_reduce: (Reduce, Reduce, Symbol, Integer) -> ConflictReport
     end
   end
 end

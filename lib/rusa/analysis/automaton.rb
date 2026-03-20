@@ -7,8 +7,7 @@ module Rusa
       attr_reader :states #: Array[ItemSet]
       attr_reader :transitions #: Hash[Integer, Hash[Symbol, Integer]]
 
-      # @rbs grammar: Grammar::Grammar
-      # @rbs return: void
+      #: (Grammar::Grammar) -> void
       def initialize(grammar)
         @grammar = grammar
         @states = []
@@ -52,8 +51,7 @@ module Rusa
         end
       end
 
-      # @rbs items: Enumerable[Item]
-      # @rbs return: Array[Array[Integer?]]
+      #: (Enumerable[Item]) -> Array[Array[Integer?]]
       def kernel_key(items)
         items.map { |item| [item.production.id, item.dot] }.sort.freeze
       end

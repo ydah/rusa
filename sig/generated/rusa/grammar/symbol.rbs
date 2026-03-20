@@ -8,10 +8,8 @@ module Rusa
 
       attr_reader pattern: Regexp
 
-      # @rbs name: Symbol | String
-      # @rbs pattern: String | Regexp
-      # @rbs return: void
-      def initialize: (Symbol | String name, String | Regexp pattern) -> void
+      # : (Symbol | String, String | Regexp) -> void
+      def initialize: (Symbol | String, String | Regexp) -> void
 
       # : () -> bool
       def terminal?: () -> bool
@@ -19,9 +17,8 @@ module Rusa
       # : () -> bool
       def nonterminal?: () -> bool
 
-      # @rbs other: Object
-      # @rbs return: bool
-      def ==: (Object other) -> bool
+      # : (Object) -> bool
+      def ==: (Object) -> bool
 
       alias eql? ==
 
@@ -33,9 +30,8 @@ module Rusa
     class NonterminalSymbol
       attr_reader name: Symbol
 
-      # @rbs name: Symbol | String
-      # @rbs return: void
-      def initialize: (Symbol | String name) -> void
+      # : (Symbol | String) -> void
+      def initialize: (Symbol | String) -> void
 
       # : () -> bool
       def terminal?: () -> bool
@@ -43,9 +39,8 @@ module Rusa
       # : () -> bool
       def nonterminal?: () -> bool
 
-      # @rbs other: Object
-      # @rbs return: bool
-      def ==: (Object other) -> bool
+      # : (Object) -> bool
+      def ==: (Object) -> bool
 
       alias eql? ==
 

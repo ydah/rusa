@@ -27,9 +27,7 @@ module Rusa
         @augmented = false
       end
 
-      # @rbs name: Symbol | String
-      # @rbs pattern: String | Regexp
-      # @rbs return: TerminalSymbol
+      #: (Symbol | String, String | Regexp) -> TerminalSymbol
       def add_terminal(name, pattern)
         name = name.to_sym
         raise DuplicateTokenError, "terminal #{name} is already defined" if terminals.key?(name)
@@ -38,8 +36,7 @@ module Rusa
         terminals[name] = TerminalSymbol.new(name, pattern)
       end
 
-      # @rbs name: Symbol | String
-      # @rbs return: NonterminalSymbol
+      #: (Symbol | String) -> NonterminalSymbol
       def add_nonterminal(name)
         name = name.to_sym
         raise DuplicateRuleError, "#{name} is already defined as a terminal" if terminals.key?(name)
@@ -47,8 +44,7 @@ module Rusa
         nonterminals[name] ||= NonterminalSymbol.new(name)
       end
 
-      # @rbs production: Production
-      # @rbs return: Production
+      #: (Production) -> Production
       def add_production(production)
         add_nonterminal(production.lhs)
         production.id = productions.length
@@ -56,30 +52,24 @@ module Rusa
         production
       end
 
-      # @rbs pattern: Regexp
-      # @rbs return: Regexp
+      #: (Regexp) -> Regexp
       def add_skip_pattern(pattern)
         skip_patterns << pattern
         pattern
       end
 
-      # @rbs token: Symbol | String
-      # @rbs level: Integer
-      # @rbs associativity: Symbol
-      # @rbs return: Precedence
+      #: (Symbol | String, Integer, Symbol) -> Precedence
       def set_precedence(token, level, associativity)
         precedence = Precedence.new(level, associativity)
         precedences[token.to_sym] = precedence
       end
 
-      # @rbs token: Symbol | String
-      # @rbs return: Precedence?
+      #: (Symbol | String) -> Precedence?
       def precedence_for(token)
         precedences[token.to_sym]
       end
 
-      # @rbs nonterminal: Symbol | String
-      # @rbs return: Array[Production]
+      #: (Symbol | String) -> Array[Production]
       def productions_for(nonterminal)
         productions.select { |production| production.lhs == nonterminal.to_sym }
       end
@@ -134,14 +124,12 @@ module Rusa
         terminals.merge(nonterminals)
       end
 
-      # @rbs name: Symbol | String
-      # @rbs return: bool
+      #: (Symbol | String) -> bool
       def terminal?(name)
         terminals.key?(name.to_sym)
       end
 
-      # @rbs name: Symbol | String
-      # @rbs return: bool
+      #: (Symbol | String) -> bool
       def nonterminal?(name)
         nonterminals.key?(name.to_sym)
       end

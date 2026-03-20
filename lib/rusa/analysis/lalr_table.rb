@@ -11,10 +11,7 @@ module Rusa
         attr_reader :dot #: Integer
         attr_reader :lookahead #: Symbol
 
-        # @rbs production: Grammar::Production
-        # @rbs dot: Integer
-        # @rbs lookahead: Symbol
-        # @rbs return: void
+        #: (Grammar::Production, Integer, Symbol) -> void
         def initialize(production, dot, lookahead)
           @production = production
           @dot = dot
@@ -42,8 +39,7 @@ module Rusa
           [production.id, dot]
         end
 
-        # @rbs other: Object
-        # @rbs return: bool
+        #: (Object) -> bool
         def ==(other)
           other.is_a?(self.class) &&
             other.production.id == production.id &&
@@ -63,10 +59,7 @@ module Rusa
         attr_reader :dot #: Integer
         attr_reader :lookaheads #: Set[Symbol]
 
-        # @rbs production: Grammar::Production
-        # @rbs dot: Integer
-        # @rbs lookaheads: Set[Symbol]
-        # @rbs return: void
+        #: (Grammar::Production, Integer, Set[Symbol]) -> void
         def initialize(production, dot, lookaheads)
           @production = production
           @dot = dot
@@ -93,9 +86,7 @@ module Rusa
         attr_reader :id #: Integer
         attr_reader :items #: Array[MergedItem]
 
-        # @rbs id: Integer
-        # @rbs items: Array[MergedItem]
-        # @rbs return: void
+        #: (Integer, Array[MergedItem]) -> void
         def initialize(id, items)
           @id = id
           @items = items.freeze
@@ -109,9 +100,7 @@ module Rusa
       attr_reader :states #: Array[MergedState]
       attr_reader :transitions #: Hash[Integer, Hash[Symbol, Integer]]
 
-      # @rbs grammar: Grammar::Grammar
-      # @rbs first_follow: FirstFollow
-      # @rbs return: void
+      #: (Grammar::Grammar, ?first_follow: FirstFollow) -> void
       def initialize(grammar, first_follow: FirstFollow.new(grammar))
         @grammar = grammar
         @first_follow = first_follow
@@ -190,8 +179,7 @@ module Rusa
         [states, transitions]
       end
 
-      # @rbs items: Enumerable[LR1Item]
-      # @rbs return: Set[LR1Item]
+      #: (Enumerable[LR1Item]) -> Set[LR1Item]
       def lr1_closure(items)
         result = items.to_set
 
@@ -222,15 +210,12 @@ module Rusa
         result
       end
 
-      # @rbs items: Enumerable[LR1Item]
-      # @rbs return: Array[Array[Integer | nil | Symbol]]
+      #: (Enumerable[LR1Item]) -> Array[Array[Integer | nil | Symbol]]
       def lr1_state_key(items)
         items.map { |item| [item.production.id, item.dot, item.lookahead] }.sort.freeze
       end
 
-      # @rbs canonical_states: Array[Set[LR1Item]]
-      # @rbs canonical_transitions: Hash[Integer, Hash[Symbol, Integer]]
-      # @rbs return: void
+      #: (Array[Set[LR1Item]], Hash[Integer, Hash[Symbol, Integer]]) -> void
       def merge_states(canonical_states, canonical_transitions)
         merged_ids = {} #: Hash[Integer, Integer]
         grouped_states = Hash.new do |hash, key|
@@ -265,8 +250,7 @@ module Rusa
         end
       end
 
-      # @rbs items: Enumerable[LR1Item]
-      # @rbs return: Array[Array[Integer?]]
+      #: (Enumerable[LR1Item]) -> Array[Array[Integer?]]
       def lr0_core_key(items)
         items.map(&:core).sort.freeze
       end
@@ -306,11 +290,7 @@ module Rusa
         end
       end
 
-      # @rbs state_id: Integer
-      # @rbs lookahead: Symbol
-      # @rbs action: Shift | Reduce | Accept
-      # @rbs productions_by_id: Hash[Integer?, Grammar::Production]
-      # @rbs return: void
+      #: (Integer, Symbol, Shift | Reduce | Accept, Hash[Integer?, Grammar::Production]) -> void
       def add_action(state_id, lookahead, action, productions_by_id)
         existing = action_table[state_id][lookahead]
         if existing.nil?

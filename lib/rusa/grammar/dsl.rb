@@ -13,61 +13,50 @@ module Rusa
         @precedence_level = 0
       end
 
-      # @rbs name: Symbol | String
-      # @rbs pattern: String | Regexp
-      # @rbs return: TerminalSymbol
+      #: (Symbol | String, String | Regexp) -> TerminalSymbol
       def token(name, pattern)
         grammar.add_terminal(name, normalize_token_pattern(pattern))
       end
 
-      # @rbs pattern: Regexp
-      # @rbs return: Regexp
+      #: (Regexp) -> Regexp
       def skip(pattern)
         grammar.add_skip_pattern(anchor_regexp(pattern))
       end
 
-      # @rbs *tokens: Symbol | String
-      # @rbs return: Array[Symbol | String]
+      #: (*Symbol | String) -> Array[Symbol | String]
       def left(*tokens)
         register_precedence(:left, tokens)
       end
 
-      # @rbs *tokens: Symbol | String
-      # @rbs return: Array[Symbol | String]
+      #: (*Symbol | String) -> Array[Symbol | String]
       def right(*tokens)
         register_precedence(:right, tokens)
       end
 
-      # @rbs *tokens: Symbol | String
-      # @rbs return: Array[Symbol | String]
+      #: (*Symbol | String) -> Array[Symbol | String]
       def nonassoc(*tokens)
         register_precedence(:nonassoc, tokens)
       end
 
-      # @rbs symbol: Symbol | String
-      # @rbs return: NonterminalSymbol
+      #: (Symbol | String) -> NonterminalSymbol
       def start(symbol)
         grammar.start_symbol = symbol.to_sym
         grammar.add_nonterminal(symbol)
       end
 
-      # @rbs name: Symbol | String
-      # @rbs &block: ?() -> void
-      # @rbs return: void
+      #: (Symbol | String) { (self) [self: self] -> void } -> void
       def rule(name, &block)
         raise InvalidGrammarError, "nested rule declarations are not supported" if @current_rule
 
         @current_rule = name.to_sym
         grammar.add_nonterminal(@current_rule)
-        rule_body = block #: untyped
-        instance_eval(&rule_body)
+        instance_eval(&(block or raise ArgumentError, "block is required"))
       ensure
         @current_rule = nil
       end
 
-      # @rbs *symbols: Symbol | String
-      # @rbs &action: ?(*Object) -> Object
-      # @rbs return: AltBuilder
+      #: (*Symbol | String) -> AltBuilder
+      #: (*Symbol | String) { (*Object) -> Object } -> AltBuilder
       def alt(*symbols, &action)
         raise InvalidGrammarError, "alt must be declared inside rule" unless @current_rule
 
@@ -83,9 +72,7 @@ module Rusa
 
       private
 
-      # @rbs associativity: Symbol
-      # @rbs tokens: Array[Symbol | String]
-      # @rbs return: Array[Symbol | String]
+      #: (Symbol, Array[Symbol | String]) -> Array[Symbol | String]
       def register_precedence(associativity, tokens)
         @precedence_level += 1
         tokens.each do |token|
@@ -94,8 +81,7 @@ module Rusa
         tokens
       end
 
-      # @rbs pattern: String | Regexp
-      # @rbs return: Regexp
+      #: (String | Regexp) -> Regexp
       def normalize_token_pattern(pattern)
         if pattern.is_a?(String)
           source = "\\A#{Regexp.escape(pattern)}"
@@ -106,8 +92,7 @@ module Rusa
         end
       end
 
-      # @rbs pattern: Regexp
-      # @rbs return: Regexp
+      #: (Regexp) -> Regexp
       def anchor_regexp(pattern)
         return pattern if pattern.source.start_with?("\\A")
 
@@ -117,21 +102,18 @@ module Rusa
 
     # AltBuilder allows precedence and source overrides to be chained from alt.
     class AltBuilder
-      # @rbs production: Production
-      # @rbs return: void
+      #: (Production) -> void
       def initialize(production)
         @production = production
       end
 
-      # @rbs token: Symbol | String
-      # @rbs return: self
+      #: (Symbol | String) -> self
       def prec(token)
         @production.context_precedence = token.to_sym
         self
       end
 
-      # @rbs source: String
-      # @rbs return: self
+      #: (String) -> self
       def action(source)
         @production.action_source = source
         self

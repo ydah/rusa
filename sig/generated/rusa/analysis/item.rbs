@@ -8,10 +8,8 @@ module Rusa
 
       attr_reader dot: Integer
 
-      # @rbs production: Grammar::Production
-      # @rbs dot: Integer
-      # @rbs return: void
-      def initialize: (Grammar::Production production, ?Integer dot) -> void
+      # : (Grammar::Production, ?Integer) -> void
+      def initialize: (Grammar::Production, ?Integer) -> void
 
       # : () -> Symbol?
       def next_symbol: () -> Symbol?
@@ -22,9 +20,8 @@ module Rusa
       # : () -> bool
       def reduce?: () -> bool
 
-      # @rbs other: Object
-      # @rbs return: bool
-      def ==: (Object other) -> bool
+      # : (Object) -> bool
+      def ==: (Object) -> bool
 
       alias eql? ==
 

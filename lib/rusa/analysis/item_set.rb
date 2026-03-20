@@ -10,18 +10,14 @@ module Rusa
       attr_reader :items #: Set[Item]
       attr_reader :kernel_items #: Set[Item]
 
-      # @rbs id: Integer
-      # @rbs kernel_items: Enumerable[Item]
-      # @rbs grammar: Grammar::Grammar
-      # @rbs return: void
+      #: (Integer, Enumerable[Item], Grammar::Grammar) -> void
       def initialize(id, kernel_items, grammar)
         @id = id
         @kernel_items = kernel_items.to_set.freeze
         @items = self.class.closure(@kernel_items, grammar).freeze
       end
 
-      # @rbs other: Object
-      # @rbs return: bool
+      #: (Object) -> bool
       def ==(other)
         other.is_a?(self.class) && other.kernel_items == kernel_items
       end
@@ -38,9 +34,7 @@ module Rusa
         "State #{id}\n#{lines.join("\n")}"
       end
 
-      # @rbs kernel_items: Enumerable[Item]
-      # @rbs grammar: Grammar::Grammar
-      # @rbs return: Set[Item]
+      #: (Enumerable[Item], Grammar::Grammar) -> Set[Item]
       def self.closure(kernel_items, grammar)
         result = kernel_items.to_a.to_set
 

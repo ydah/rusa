@@ -6,16 +6,14 @@ module Rusa
     class Shift
       attr_reader state: Integer
 
-      # @rbs state: Integer
-      # @rbs return: void
-      def initialize: (Integer state) -> void
+      # : (Integer) -> void
+      def initialize: (Integer) -> void
 
       # : () -> [:shift, Integer]
       def to_a: () -> [ :shift, Integer ]
 
-      # @rbs other: Object
-      # @rbs return: bool
-      def ==: (Object other) -> bool
+      # : (Object) -> bool
+      def ==: (Object) -> bool
 
       alias eql? ==
 
@@ -26,16 +24,14 @@ module Rusa
     class Reduce
       attr_reader production_id: Integer?
 
-      # @rbs production_id: Integer?
-      # @rbs return: void
-      def initialize: (Integer? production_id) -> void
+      # : (Integer?) -> void
+      def initialize: (Integer?) -> void
 
       # : () -> [:reduce, Integer?]
       def to_a: () -> [ :reduce, Integer? ]
 
-      # @rbs other: Object
-      # @rbs return: bool
-      def ==: (Object other) -> bool
+      # : (Object) -> bool
+      def ==: (Object) -> bool
 
       alias eql? ==
 
@@ -50,9 +46,8 @@ module Rusa
       # : () -> [:accept]
       def to_a: () -> [ :accept ]
 
-      # @rbs other: Object
-      # @rbs return: bool
-      def ==: (Object other) -> bool
+      # : (Object) -> bool
+      def ==: (Object) -> bool
 
       alias eql? ==
 

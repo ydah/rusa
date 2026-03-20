@@ -6,8 +6,7 @@ module Rusa
     class Shift
       attr_reader :state #: Integer
 
-      # @rbs state: Integer
-      # @rbs return: void
+      #: (Integer) -> void
       def initialize(state)
         @state = state
         freeze
@@ -18,8 +17,7 @@ module Rusa
         [:shift, state]
       end
 
-      # @rbs other: Object
-      # @rbs return: bool
+      #: (Object) -> bool
       def ==(other)
         other.is_a?(self.class) && other.state == state
       end
@@ -34,8 +32,7 @@ module Rusa
     class Reduce
       attr_reader :production_id #: Integer?
 
-      # @rbs production_id: Integer?
-      # @rbs return: void
+      #: (Integer?) -> void
       def initialize(production_id)
         @production_id = production_id
         freeze
@@ -46,8 +43,7 @@ module Rusa
         [:reduce, production_id]
       end
 
-      # @rbs other: Object
-      # @rbs return: bool
+      #: (Object) -> bool
       def ==(other)
         other.is_a?(self.class) && other.production_id == production_id
       end
@@ -70,8 +66,7 @@ module Rusa
         [:accept]
       end
 
-      # @rbs other: Object
-      # @rbs return: bool
+      #: (Object) -> bool
       def ==(other)
         other.is_a?(self.class)
       end

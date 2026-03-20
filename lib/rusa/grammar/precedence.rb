@@ -7,17 +7,14 @@ module Rusa
       attr_reader :level #: Integer
       attr_reader :associativity #: Symbol
 
-      # @rbs level: Integer
-      # @rbs associativity: Symbol
-      # @rbs return: void
+      #: (Integer, Symbol) -> void
       def initialize(level, associativity)
         @level = level
         @associativity = associativity
         freeze
       end
 
-      # @rbs other: Object
-      # @rbs return: bool
+      #: (Object) -> bool
       def ==(other)
         other.is_a?(self.class) && other.level == level && other.associativity == associativity
       end

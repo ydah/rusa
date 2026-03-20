@@ -7,9 +7,7 @@ module Rusa
       attr_reader :production #: Grammar::Production
       attr_reader :dot #: Integer
 
-      # @rbs production: Grammar::Production
-      # @rbs dot: Integer
-      # @rbs return: void
+      #: (Grammar::Production, ?Integer) -> void
       def initialize(production, dot = 0)
         @production = production
         @dot = dot
@@ -30,8 +28,7 @@ module Rusa
         dot >= production.rhs.length
       end
 
-      # @rbs other: Object
-      # @rbs return: bool
+      #: (Object) -> bool
       def ==(other)
         other.is_a?(self.class) && other.production.id == production.id && other.dot == dot
       end

@@ -6,13 +6,8 @@ module Rusa
     class CodeGenerator
       TEMPLATE: ::String
 
-      # @rbs grammar: Grammar::Grammar
-      # @rbs lalr_table: Analysis::LALRTable
-      # @rbs class_name: String
-      # @rbs compact: bool
-      # @rbs line_tracking: bool
-      # @rbs return: void
-      def initialize: (Grammar::Grammar grammar, Analysis::LALRTable lalr_table, ?class_name: String, ?compact: bool, ?line_tracking: bool) -> void
+      # : (Grammar::Grammar, Analysis::LALRTable, ?class_name: String, ?compact: bool, ?line_tracking: bool) -> void
+      def initialize: (Grammar::Grammar, Analysis::LALRTable, ?class_name: String, ?compact: bool, ?line_tracking: bool) -> void
 
       # : () -> String
       def generate: () -> String
@@ -44,20 +39,17 @@ module Rusa
       # : () -> Array[Regexp]
       def skip_payload: () -> Array[Regexp]
 
-      # @rbs object: Object
-      # @rbs return: String
-      def serialize: (Object object) -> String
+      # : (Object) -> String
+      def serialize: (Object) -> String
 
-      # @rbs object: Object
-      # @rbs return: Object
-      def plain_object: (Object object) -> Object
+      # : (Object) -> Object
+      def plain_object: (Object) -> Object
 
       # : () -> String
       def action_cases: () -> String
 
-      # @rbs source: String?
-      # @rbs return: String?
-      def normalize_action_source: (String? source) -> String?
+      # : (String?) -> String?
+      def normalize_action_source: (String?) -> String?
     end
   end
 end

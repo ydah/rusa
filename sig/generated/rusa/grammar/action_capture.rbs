@@ -4,33 +4,23 @@ module Rusa
   module Grammar
     # Captures Ruby block source so semantic actions can be emitted into generated parsers.
     module ActionCapture
-      # @rbs action: Proc
-      # @rbs return: String?
-      def self?.capture: (Proc action) -> String?
+      # : (Proc) -> String?
+      def self?.capture: (Proc) -> String?
 
-      # @rbs source: String
-      # @rbs return: String?
-      def self?.extract_block: (String source) -> String?
+      # : (String) -> String?
+      def self?.extract_block: (String) -> String?
 
-      # @rbs type: Symbol
-      # @rbs text: String
-      # @rbs return: bool
-      def self?.block_opener?: (Symbol type, String text) -> bool
+      # : (Symbol, String) -> bool
+      def self?.block_opener?: (Symbol, String) -> bool
 
-      # @rbs type: Symbol
-      # @rbs text: String
-      # @rbs return: Symbol?
-      def self?.structural_event: (Symbol type, String text) -> Symbol?
+      # : (Symbol, String) -> Symbol?
+      def self?.structural_event: (Symbol, String) -> Symbol?
 
-      # @rbs type: Symbol
-      # @rbs text: String
-      # @rbs return: [Symbol, String]
-      def self?.closing_token_for: (Symbol type, String text) -> [ Symbol, String ]
+      # : (Symbol, String) -> [Symbol, String]
+      def self?.closing_token_for: (Symbol, String) -> [ Symbol, String ]
 
-      # @rbs source: String
-      # @rbs position: [Integer, Integer]
-      # @rbs return: Integer
-      def self?.offset_for: (String source, [ Integer, Integer ] position) -> Integer
+      # : (String, [Integer, Integer]) -> Integer
+      def self?.offset_for: (String, [ Integer, Integer ]) -> Integer
     end
   end
 end

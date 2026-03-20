@@ -3,39 +3,31 @@
 module Rusa
   # CLI wires grammar loading, table generation, and code output.
   class CLI
-    # @rbs argv: Array[String]
-    # @rbs return: Integer
-    def run: (Array[String] argv) -> Integer
+    # : (Array[String]) -> Integer
+    def run: (Array[String]) -> Integer
 
     private
 
-    # @rbs argv: Array[String]
-    # @rbs return: Integer
-    def generate: (Array[String] argv) -> Integer
+    # : (Array[String]) -> Integer
+    def generate: (Array[String]) -> Integer
 
-    # @rbs argv: Array[String]
-    # @rbs return: Integer
-    def report: (Array[String] argv) -> Integer
+    # : (Array[String]) -> Integer
+    def report: (Array[String]) -> Integer
 
-    # @rbs argv: Array[String]
-    # @rbs return: Integer
-    def check: (Array[String] argv) -> Integer
+    # : (Array[String]) -> Integer
+    def check: (Array[String]) -> Integer
 
-    # @rbs grammar_file: String
-    # @rbs return: [Grammar::Grammar, Analysis::LALRTable]
-    def build: (String grammar_file) -> [ Grammar::Grammar, Analysis::LALRTable ]
+    # : (String) -> [Grammar::Grammar, Analysis::LALRTable]
+    def build: (String) -> [ Grammar::Grammar, Analysis::LALRTable ]
 
-    # @rbs path: String
-    # @rbs return: Grammar::Grammar
-    def load_grammar: (String path) -> Grammar::Grammar
+    # : (String) -> Grammar::Grammar
+    def load_grammar: (String) -> Grammar::Grammar
 
-    # @rbs grammar_file: String
-    # @rbs return: String
-    def default_output_path: (String grammar_file) -> String
+    # : (String) -> String
+    def default_output_path: (String) -> String
 
-    # @rbs grammar_file: String
-    # @rbs return: String
-    def default_class_name: (String grammar_file) -> String
+    # : (String) -> String
+    def default_class_name: (String) -> String
 
     # : () -> String
     def usage: () -> String

@@ -8,14 +8,11 @@ module Rusa
 
       attr_reader associativity: Symbol
 
-      # @rbs level: Integer
-      # @rbs associativity: Symbol
-      # @rbs return: void
-      def initialize: (Integer level, Symbol associativity) -> void
+      # : (Integer, Symbol) -> void
+      def initialize: (Integer, Symbol) -> void
 
-      # @rbs other: Object
-      # @rbs return: bool
-      def ==: (Object other) -> bool
+      # : (Object) -> bool
+      def ==: (Object) -> bool
 
       alias eql? ==
 

@@ -8,9 +8,8 @@ module Rusa
 
       attr_reader transitions: Hash[Integer, Hash[Symbol, Integer]]
 
-      # @rbs grammar: Grammar::Grammar
-      # @rbs return: void
-      def initialize: (Grammar::Grammar grammar) -> void
+      # : (Grammar::Grammar) -> void
+      def initialize: (Grammar::Grammar) -> void
 
       private
 
@@ -19,9 +18,8 @@ module Rusa
       # : () -> void
       def build: () -> void
 
-      # @rbs items: Enumerable[Item]
-      # @rbs return: Array[Array[Integer?]]
-      def kernel_key: (Enumerable[Item] items) -> Array[Array[Integer?]]
+      # : (Enumerable[Item]) -> Array[Array[Integer?]]
+      def kernel_key: (Enumerable[Item]) -> Array[Array[Integer?]]
     end
   end
 end

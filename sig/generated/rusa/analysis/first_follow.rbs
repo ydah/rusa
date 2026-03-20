@@ -10,13 +10,11 @@ module Rusa
 
       attr_reader follow_sets: Hash[Symbol, Set[Symbol]]
 
-      # @rbs grammar: Grammar::Grammar
-      # @rbs return: void
-      def initialize: (Grammar::Grammar grammar) -> void
+      # : (Grammar::Grammar) -> void
+      def initialize: (Grammar::Grammar) -> void
 
-      # @rbs symbols: Array[Symbol]
-      # @rbs return: Set[Symbol]
-      def first_of_sequence: (Array[Symbol] symbols) -> Set[Symbol]
+      # : (Array[Symbol]) -> Set[Symbol]
+      def first_of_sequence: (Array[Symbol]) -> Set[Symbol]
 
       private
 

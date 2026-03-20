@@ -10,15 +10,11 @@ module Rusa
 
       attr_reader kernel_items: Set[Item]
 
-      # @rbs id: Integer
-      # @rbs kernel_items: Enumerable[Item]
-      # @rbs grammar: Grammar::Grammar
-      # @rbs return: void
-      def initialize: (Integer id, Enumerable[Item] kernel_items, Grammar::Grammar grammar) -> void
+      # : (Integer, Enumerable[Item], Grammar::Grammar) -> void
+      def initialize: (Integer, Enumerable[Item], Grammar::Grammar) -> void
 
-      # @rbs other: Object
-      # @rbs return: bool
-      def ==: (Object other) -> bool
+      # : (Object) -> bool
+      def ==: (Object) -> bool
 
       alias eql? ==
 
@@ -28,10 +24,8 @@ module Rusa
       # : () -> String
       def to_s: () -> String
 
-      # @rbs kernel_items: Enumerable[Item]
-      # @rbs grammar: Grammar::Grammar
-      # @rbs return: Set[Item]
-      def self.closure: (Enumerable[Item] kernel_items, Grammar::Grammar grammar) -> Set[Item]
+      # : (Enumerable[Item], Grammar::Grammar) -> Set[Item]
+      def self.closure: (Enumerable[Item], Grammar::Grammar) -> Set[Item]
     end
   end
 end
