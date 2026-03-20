@@ -1,38 +1,167 @@
 # Rusa
 
-TODO: Delete this and the text below, and describe your gem
+Rusa is a pure Ruby LALR(1) parser generator. You define a grammar with a Ruby DSL, and Rusa generates a standalone Ruby parser with no runtime gem dependency.
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/rusa`. To experiment with that code, run `bin/console` for an interactive prompt.
+## Features
+
+- Pure Ruby implementation
+- Ruby-first DSL for tokens, precedence, and productions
+- Standalone parser output as a single `.rb` file
+- Conflict reporting for shift/reduce and reduce/reduce cases
+- Line and column tracking in generated parse errors
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
+Add the gem to your Gemfile:
 
-Install the gem and add to the application's Gemfile by executing:
-
-```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+```ruby
+gem "rusa"
 ```
 
-If bundler is not being used to manage dependencies, install the gem by executing:
+Or install it directly:
 
 ```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+gem install rusa
 ```
 
-## Usage
+## Quick Start
 
-TODO: Write usage instructions here
+Define a grammar:
+
+```ruby
+Rusa.grammar do
+  token :NUMBER, /\d+/
+  token :PLUS, "+"
+  token :STAR, "*"
+  skip /\s+/
+
+  left :PLUS
+  left :STAR
+
+  start :expr
+
+  rule :expr do
+    alt(:expr, :PLUS, :expr) { |left, _, right| [:add, left, right] }
+    alt(:expr, :STAR, :expr) { |left, _, right| [:mul, left, right] }
+    alt(:NUMBER) { |number| number.to_i }
+  end
+end
+```
+
+Generate a parser:
+
+```bash
+bin/rusa generate examples/calc.rb -o calc_parser.rb --class CalcParser
+```
+
+Use the generated parser:
+
+```ruby
+require_relative "calc_parser"
+
+parser = CalcParser.new
+parser.parse("1 + 2 * 3")
+# => [:add, 1, [:mul, 2, 3]]
+```
+
+## DSL Reference
+
+### Tokens and Skips
+
+```ruby
+token :NUMBER, /\d+/
+token :PLUS, "+"
+skip /\s+/
+```
+
+- `token(name, pattern)` accepts a literal string or regular expression.
+- String literals are escaped and anchored automatically.
+- Identifier-like keywords such as `"if"` are emitted with a trailing word boundary.
+
+### Precedence
+
+```ruby
+left :PLUS, :MINUS
+left :STAR, :SLASH
+right :UMINUS
+nonassoc :EQ, :NEQ
+```
+
+Each call creates one precedence level. Later calls bind tighter.
+
+### Rules
+
+```ruby
+start :expr
+
+rule :expr do
+  alt(:expr, :PLUS, :expr) { |left, _, right| [:add, left, right] }
+  alt(:NUMBER) { |number| number.to_i }
+end
+```
+
+Empty productions are written as `alt`.
+
+### Semantic Actions
+
+File-backed grammar blocks are embedded into generated code automatically:
+
+```ruby
+alt(:NUMBER) { |number| number.to_i }
+```
+
+For REPL or eval-driven grammars, use string actions:
+
+```ruby
+alt(:NUMBER).action("_1.to_i")
+alt(:expr, :PLUS, :expr).action("[:add, _1, _3]")
+```
+
+Context precedence is available with `prec`:
+
+```ruby
+alt(:MINUS, :expr).prec(:UMINUS).action("[:neg, _2]")
+```
+
+## CLI
+
+Generate a parser:
+
+```bash
+bin/rusa generate GRAMMAR.rb [-o OUTPUT.rb] [--class NAME] [--compact] [--verbose] [--no-line-tracking]
+```
+
+Inspect conflicts and warnings:
+
+```bash
+bin/rusa report GRAMMAR.rb
+```
+
+Validate a grammar:
+
+```bash
+bin/rusa check GRAMMAR.rb
+```
+
+## Examples
+
+- `examples/calc.rb`: arithmetic expressions with precedence
+- `examples/json.rb`: JSON parser returning Ruby objects
+- `examples/mini_lang.rb`: small statement language with `if`, `while`, and assignment
 
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+Run the test suite:
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+```bash
+rake test
+```
 
-## Contributing
+Or directly:
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/rusa.
+```bash
+ruby -Ilib -Itest -e "Dir['test/test_*.rb'].sort.each { |f| require_relative f }"
+```
 
 ## License
 
