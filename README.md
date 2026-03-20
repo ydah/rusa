@@ -157,6 +157,13 @@ Run the test suite:
 rake test
 ```
 
+Refresh generated signatures and run the type checker:
+
+```bash
+rake sig:generate
+bundle exec steep check
+```
+
 Or directly:
 
 ```bash
