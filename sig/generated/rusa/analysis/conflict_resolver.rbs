@@ -26,6 +26,9 @@ module Rusa
 
       private
 
+      # : (Shift | Reduce | Accept, Shift | Reduce | Accept, Symbol, Grammar::Grammar, state_id: Integer, productions_by_id: Hash[Integer?, Grammar::Production]) -> ConflictReport
+      def build_report: (Shift | Reduce | Accept, Shift | Reduce | Accept, Symbol, Grammar::Grammar, state_id: Integer, productions_by_id: Hash[Integer?, Grammar::Production]) -> ConflictReport
+
       # : (Shift, Reduce, Symbol, Grammar::Grammar, Hash[Integer?, Grammar::Production], Integer) -> ConflictReport
       def resolve_shift_reduce: (Shift, Reduce, Symbol, Grammar::Grammar, Hash[Integer?, Grammar::Production], Integer) -> ConflictReport
 
@@ -34,6 +37,21 @@ module Rusa
 
       # : (Reduce, Reduce, Symbol, Integer) -> ConflictReport
       def resolve_reduce_reduce: (Reduce, Reduce, Symbol, Integer) -> ConflictReport
+
+      # : (Integer, Symbol, Shift | Reduce | Accept, Shift | Reduce | Accept) -> ConflictReport
+      def duplicate_action_report: (Integer, Symbol, Shift | Reduce | Accept, Shift | Reduce | Accept) -> ConflictReport
+
+      # : (Shift, Symbol) -> [Shift, String]
+      def default_shift_resolution: (Shift, Symbol) -> [ Shift, String ]
+
+      # : (Shift) -> [Shift, String]
+      def higher_token_precedence_result: (Shift) -> [ Shift, String ]
+
+      # : (Reduce) -> [Reduce, String]
+      def higher_production_precedence_result: (Reduce) -> [ Reduce, String ]
+
+      # : (state_id: Integer, lookahead: Symbol, existing_action: Shift | Reduce | Accept, new_action: Shift | Reduce | Accept, resolved_action: Shift | Reduce | Accept | nil, message: String) -> ConflictReport
+      def build_conflict_report: (state_id: Integer, lookahead: Symbol, existing_action: Shift | Reduce | Accept, new_action: Shift | Reduce | Accept, resolved_action: Shift | Reduce | Accept | nil, message: String) -> ConflictReport
     end
   end
 end

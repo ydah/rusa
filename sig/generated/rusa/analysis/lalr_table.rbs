@@ -111,6 +111,69 @@ module Rusa
 
       # : (Integer, Symbol, Shift | Reduce | Accept, Hash[Integer?, Grammar::Production]) -> void
       def add_action: (Integer, Symbol, Shift | Reduce | Accept, Hash[Integer?, Grammar::Production]) -> void
+
+      # : () -> Set[LR1Item]
+      def initial_lr1_state: () -> Set[LR1Item]
+
+      # : () -> Hash[Integer, Hash[Symbol, Integer]]
+      def empty_transition_table: () -> Hash[Integer, Hash[Symbol, Integer]]
+
+      # : (Array[Set[LR1Item]], Hash[Integer, Hash[Symbol, Integer]], Hash[Array[Array[Integer | nil | Symbol]], Integer], Array[Integer], Integer) -> void
+      def build_canonical_transitions_for: (Array[Set[LR1Item]], Hash[Integer, Hash[Symbol, Integer]], Hash[Array[Array[Integer | nil | Symbol]], Integer], Array[Integer], Integer) -> void
+
+      # : (Set[LR1Item]) -> Array[Symbol]
+      def next_symbols_for: (Set[LR1Item]) -> Array[Symbol]
+
+      # : (Set[LR1Item], Symbol) -> Set[LR1Item]
+      def target_state_for: (Set[LR1Item], Symbol) -> Set[LR1Item]
+
+      # : (Array[Set[LR1Item]], Hash[Array[Array[Integer | nil | Symbol]], Integer], Array[Integer], Set[LR1Item]) -> Integer
+      def register_state: (Array[Set[LR1Item]], Hash[Array[Array[Integer | nil | Symbol]], Integer], Array[Integer], Set[LR1Item]) -> Integer
+
+      # : (Set[LR1Item], LR1Item, Symbol) -> bool
+      def add_closure_items: (Set[LR1Item], LR1Item, Symbol) -> bool
+
+      # : (LR1Item) -> Set[Symbol]
+      def closure_lookaheads_for: (LR1Item) -> Set[Symbol]
+
+      # : (Array[Set[LR1Item]]) -> Hash[Array[Array[Integer?]], Array[Integer]]
+      def group_states_by_lr0_core: (Array[Set[LR1Item]]) -> Hash[Array[Array[Integer?]], Array[Integer]]
+
+      # : () -> Hash[Array[Array[Integer?]], Array[Integer]]
+      def grouped_state_index: () -> Hash[Array[Array[Integer?]], Array[Integer]]
+
+      # : (Array[Set[LR1Item]], Array[Integer], Hash[Integer, Integer], Integer) -> MergedState
+      def merge_state_group: (Array[Set[LR1Item]], Array[Integer], Hash[Integer, Integer], Integer) -> MergedState
+
+      # : (Hash[[Integer?, Integer], MergedItem], Set[LR1Item]) -> void
+      def merge_items_from_state: (Hash[[ Integer?, Integer ], MergedItem], Set[LR1Item]) -> void
+
+      # : (Hash[[Integer?, Integer], MergedItem]) -> Array[MergedItem]
+      def sorted_merged_items: (Hash[[ Integer?, Integer ], MergedItem]) -> Array[MergedItem]
+
+      # : (Hash[Integer, Hash[Symbol, Integer]], Hash[Integer, Integer]) -> void
+      def merge_transitions: (Hash[Integer, Hash[Symbol, Integer]], Hash[Integer, Integer]) -> void
+
+      # : () -> Hash[Integer?, Grammar::Production]
+      def index_productions_by_id: () -> Hash[Integer?, Grammar::Production]
+
+      # : (MergedState, Hash[Integer?, Grammar::Production]) -> void
+      def populate_actions_for: (MergedState, Hash[Integer?, Grammar::Production]) -> void
+
+      # : (Integer, Symbol, Hash[Integer?, Grammar::Production]) -> void
+      def add_shift_action: (Integer, Symbol, Hash[Integer?, Grammar::Production]) -> void
+
+      # : (Integer, MergedItem, Hash[Integer?, Grammar::Production]) -> void
+      def populate_reduce_actions: (Integer, MergedItem, Hash[Integer?, Grammar::Production]) -> void
+
+      # : (Integer, Hash[Integer?, Grammar::Production]) -> void
+      def add_accept_action: (Integer, Hash[Integer?, Grammar::Production]) -> void
+
+      # : (Integer, Symbol, MergedItem, Hash[Integer?, Grammar::Production]) -> void
+      def add_reduce_action: (Integer, Symbol, MergedItem, Hash[Integer?, Grammar::Production]) -> void
+
+      # : (MergedState) -> void
+      def populate_gotos_for: (MergedState) -> void
     end
   end
 end
