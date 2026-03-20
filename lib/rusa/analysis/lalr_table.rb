@@ -42,9 +42,8 @@ module Rusa
 
       attr_reader :action_table, :goto_table, :conflicts, :states, :transitions
 
-      def initialize(grammar, automaton = Automaton.new(grammar), first_follow = FirstFollow.new(grammar))
+      def initialize(grammar, first_follow: FirstFollow.new(grammar))
         @grammar = grammar
-        @automaton = automaton
         @first_follow = first_follow
         @resolver = ConflictResolver.new
         @action_table = Hash.new { |hash, key| hash[key] = {} }
@@ -66,7 +65,7 @@ module Rusa
 
       private
 
-      attr_reader :grammar, :automaton, :first_follow, :resolver
+      attr_reader :grammar, :first_follow, :resolver
 
       def build_tables
         canonical_states, canonical_transitions = build_canonical_automaton
