@@ -124,7 +124,7 @@ module Rusa
         lines = [] #: Array[String]
         lines << "states: #{states.length}"
         conflicts.each do |conflict|
-          lines << "state #{conflict.state_id}, lookahead #{conflict.lookahead}: #{conflict.message}"
+          lines << conflict_message(conflict)
         end
         lines.join("\n")
       end
@@ -331,7 +331,9 @@ module Rusa
 
       #: (Array[Set[LR1Item]]) -> Hash[Array[Array[Integer?]], Array[Integer]]
       def group_states_by_lr0_core(canonical_states)
-        canonical_states.each_with_index.with_object(grouped_state_index) do |(items, index), grouped_states|
+        canonical_states
+          .each_with_index
+          .with_object(grouped_state_index) do |(items, index), grouped_states|
           grouped_states[lr0_core_key(items)] << index
         end
       end
@@ -446,6 +448,12 @@ module Rusa
 
           goto_table[state.id][symbol] = target_state
         end
+      end
+
+      #: (ConflictReport) -> String
+      def conflict_message(conflict)
+        "state #{conflict.state_id}, " \
+          "lookahead #{conflict.lookahead}: #{conflict.message}"
       end
     end
   end

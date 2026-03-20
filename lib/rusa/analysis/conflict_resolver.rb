@@ -11,7 +11,14 @@ module Rusa
       attr_reader :message #: String
 
       #: (state_id: Integer, lookahead: Symbol, existing_action: Shift | Reduce | Accept, new_action: Shift | Reduce | Accept, resolved_action: Shift | Reduce | Accept | nil, message: String) -> void
-      def initialize(state_id:, lookahead:, existing_action:, new_action:, resolved_action:, message:)
+      def initialize(
+        state_id:,
+        lookahead:,
+        existing_action:,
+        new_action:,
+        resolved_action:,
+        message:
+      )
         @state_id = state_id
         @lookahead = lookahead
         @existing_action = existing_action
@@ -41,7 +48,14 @@ module Rusa
       private
 
       #: (Shift | Reduce | Accept, Shift | Reduce | Accept, Symbol, Grammar::Grammar, state_id: Integer, productions_by_id: Hash[Integer?, Grammar::Production]) -> ConflictReport
-      def build_report(existing_action, new_action, lookahead, grammar, state_id:, productions_by_id:)
+      def build_report(
+        existing_action,
+        new_action,
+        lookahead,
+        grammar,
+        state_id:,
+        productions_by_id:
+      )
         return resolve_shift_reduce(
           existing_action,
           new_action,
@@ -76,7 +90,14 @@ module Rusa
       end
 
       #: (Shift, Reduce, Symbol, Grammar::Grammar, Hash[Integer?, Grammar::Production], Integer) -> ConflictReport
-      def resolve_shift_reduce(shift_action, reduce_action, lookahead, grammar, productions_by_id, state_id)
+      def resolve_shift_reduce(
+        shift_action,
+        reduce_action,
+        lookahead,
+        grammar,
+        productions_by_id,
+        state_id
+      )
         shift_precedence = grammar.precedence_for(lookahead)
         reduce_production = productions_by_id.fetch(reduce_action.production_id)
         reduce_precedence = reduce_production.precedence(grammar)
@@ -104,8 +125,13 @@ module Rusa
 
       #: (Shift, Reduce, Grammar::Precedence, Grammar::Precedence) -> [Shift | Reduce | nil, String]
       def compare_precedences(shift_action, reduce_action, shift_precedence, reduce_precedence)
-        return higher_token_precedence_result(shift_action) if shift_precedence.level > reduce_precedence.level
-        return higher_production_precedence_result(reduce_action) if shift_precedence.level < reduce_precedence.level
+        if shift_precedence.level > reduce_precedence.level
+          return higher_token_precedence_result(shift_action)
+        end
+
+        if shift_precedence.level < reduce_precedence.level
+          return higher_production_precedence_result(reduce_action)
+        end
 
         case shift_precedence.associativity
         when :left
@@ -121,7 +147,9 @@ module Rusa
 
       #: (Reduce, Reduce, Symbol, Integer) -> ConflictReport
       def resolve_reduce_reduce(existing_action, new_action, lookahead, state_id)
-        resolved_action = [existing_action, new_action].min_by { |action| action.production_id || -1 }
+        resolved_action = [existing_action, new_action].min_by do |action|
+          action.production_id || -1
+        end
 
         build_conflict_report(
           state_id: state_id,
@@ -161,7 +189,14 @@ module Rusa
       end
 
       #: (state_id: Integer, lookahead: Symbol, existing_action: Shift | Reduce | Accept, new_action: Shift | Reduce | Accept, resolved_action: Shift | Reduce | Accept | nil, message: String) -> ConflictReport
-      def build_conflict_report(state_id:, lookahead:, existing_action:, new_action:, resolved_action:, message:)
+      def build_conflict_report(
+        state_id:,
+        lookahead:,
+        existing_action:,
+        new_action:,
+        resolved_action:,
+        message:
+      )
         ConflictReport.new(
           state_id: state_id,
           lookahead: lookahead,

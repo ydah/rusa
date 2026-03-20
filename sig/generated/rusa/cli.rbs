@@ -31,5 +31,38 @@ module Rusa
 
     # : () -> String
     def usage: () -> String
+
+    # : (Array[String]) -> Hash[Symbol, bool | String]
+    def parse_generate_options: (Array[String]) -> Hash[Symbol, bool | String]
+
+    # : () -> Hash[Symbol, bool | String]
+    def default_generate_options: () -> Hash[Symbol, bool | String]
+
+    # : (Array[String]) -> String
+    def required_grammar_file: (Array[String]) -> String
+
+    # : (Hash[Symbol, bool | String], String) -> String
+    def generator_class_name: (Hash[Symbol, bool | String], String) -> String
+
+    # : (Hash[Symbol, bool | String], String) -> String
+    def output_path_for: (Hash[Symbol, bool | String], String) -> String
+
+    # : (Hash[Symbol, bool | String]) -> bool
+    def compact_option: (Hash[Symbol, bool | String]) -> bool
+
+    # : (Hash[Symbol, bool | String]) -> bool
+    def line_tracking_option: (Hash[Symbol, bool | String]) -> bool
+
+    # : (Hash[Symbol, bool | String]) -> bool
+    def verbose_option: (Hash[Symbol, bool | String]) -> bool
+
+    # : (String, Array[String]) -> void
+    def print_section: (String, Array[String]) -> void
+
+    # : (Analysis::LALRTable) -> Array[String]
+    def conflict_messages: (Analysis::LALRTable) -> Array[String]
+
+    # : (String) -> String
+    def classify: (String) -> String
   end
 end

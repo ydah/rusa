@@ -174,6 +174,9 @@ module Rusa
 
       # : (MergedState) -> void
       def populate_gotos_for: (MergedState) -> void
+
+      # : (ConflictReport) -> String
+      def conflict_message: (ConflictReport) -> String
     end
   end
 end

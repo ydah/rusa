@@ -31,7 +31,7 @@ module Rusa
       def add_terminal(name, pattern)
         name = name.to_sym
         raise DuplicateTokenError, "terminal #{name} is already defined" if terminals.key?(name)
-        raise DuplicateTokenError, "#{name} is already defined as a nonterminal" if nonterminals.key?(name)
+        raise DuplicateTokenError, duplicate_nonterminal_message(name) if nonterminals.key?(name)
 
         terminals[name] = TerminalSymbol.new(name, pattern)
       end
@@ -77,13 +77,13 @@ module Rusa
       #: () -> self
       def augment!
         return self if @augmented
-        raise NoStartSymbolError, "start symbol is not set" unless start_symbol
+        current_start_symbol = required_start_symbol
 
-        add_nonterminal(start_symbol)
+        add_nonterminal(current_start_symbol)
         add_nonterminal(AUGMENTED_START)
         terminals[END_OF_INPUT] ||= TerminalSymbol.new(END_OF_INPUT, /\z/)
 
-        augmented = Production.new(AUGMENTED_START, [start_symbol])
+        augmented = Production.new(AUGMENTED_START, [current_start_symbol])
         @productions.unshift(augmented)
         reindex_productions!
         @augmented = true
@@ -92,18 +92,12 @@ module Rusa
 
       #: () -> self
       def validate!
-        raise NoStartSymbolError, "start symbol is not set" unless start_symbol
+        required_start_symbol
 
-        undefined = productions.flat_map do |production|
-          production.rhs.reject do |symbol|
-            symbol == END_OF_INPUT || terminals.key?(symbol) || nonterminals.key?(symbol)
-          end
-        end.uniq
+        undefined = undefined_symbols
         raise UndefinedSymbolError, "undefined symbols: #{undefined.join(', ')}" if undefined.any?
 
-        @warnings = unreachable_nonterminals.map do |name|
-          "nonterminal #{name} is unreachable from #{start_symbol}"
-        end
+        @warnings = unreachable_warnings
 
         self
       end
@@ -115,8 +109,8 @@ module Rusa
 
       #: () -> Production
       def augmented_production
-        productions.find { |production| production.lhs == AUGMENTED_START } or
-          raise InvalidGrammarError, "grammar is not augmented"
+        productions.find { |production| production.lhs == AUGMENTED_START } ||
+          raise(InvalidGrammarError, "grammar is not augmented")
       end
 
       #: () -> Hash[Symbol, TerminalSymbol | NonterminalSymbol]
@@ -141,6 +135,44 @@ module Rusa
 
       private
 
+      #: (Symbol) -> String
+      def duplicate_nonterminal_message(name)
+        "#{name} is already defined as a nonterminal"
+      end
+
+      #: () -> Symbol
+      def required_start_symbol
+        raise NoStartSymbolError, "start symbol is not set" unless start_symbol
+
+        start_symbol
+      end
+
+      #: () -> Array[Symbol]
+      def undefined_symbols
+        productions
+          .flat_map { |production| undefined_symbols_in(production) }
+          .uniq
+      end
+
+      #: (Production) -> Array[Symbol]
+      def undefined_symbols_in(production)
+        production.rhs.reject { |symbol| defined_symbol?(symbol) }
+      end
+
+      #: (Symbol) -> bool
+      def defined_symbol?(symbol)
+        symbol == END_OF_INPUT || terminal?(symbol) || nonterminal?(symbol)
+      end
+
+      #: () -> Array[String]
+      def unreachable_warnings
+        current_start_symbol = required_start_symbol
+
+        unreachable_nonterminals.map do |name|
+          "nonterminal #{name} is unreachable from #{current_start_symbol}"
+        end
+      end
+
       #: () -> Array[Production]
       def reindex_productions!
         productions.each_with_index do |production, index|
@@ -153,24 +185,27 @@ module Rusa
         return [] unless start_symbol
 
         reachable = [start_symbol.to_sym]
-        queue = [start_symbol.to_sym]
+        queue = reachable.dup
 
         until queue.empty?
           current = queue.shift
-          productions_for(current).each do |production|
-            production.rhs.each do |symbol|
-              next unless nonterminal?(symbol)
-              next if reachable.include?(symbol)
-
-              reachable << symbol
-              queue << symbol
-            end
+          next_reachable_nonterminals(current, reachable).each do |symbol|
+            reachable << symbol
+            queue << symbol
           end
         end
 
         nonterminals.keys.reject do |symbol|
           symbol == AUGMENTED_START || reachable.include?(symbol)
         end
+      end
+
+      #: (Symbol, Array[Symbol]) -> Array[Symbol]
+      def next_reachable_nonterminals(current, reachable)
+        productions_for(current)
+          .flat_map(&:rhs)
+          .select { |symbol| nonterminal?(symbol) }
+          .reject { |symbol| reachable.include?(symbol) }
       end
     end
   end

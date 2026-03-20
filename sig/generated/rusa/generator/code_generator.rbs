@@ -27,6 +27,21 @@ module Rusa
       # : () -> Hash[Symbol, String | bool]
       def template_context: () -> Hash[Symbol, String | bool]
 
+      # : () -> String
+      def serialized_action_table: () -> String
+
+      # : () -> String
+      def serialized_productions: () -> String
+
+      # : () -> String
+      def serialized_tokens: () -> String
+
+      # : () -> String
+      def serialized_skip_patterns: () -> String
+
+      # : (Object) -> String
+      def serialized_plain_object: (Object) -> String
+
       # : () -> Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
       def action_table_payload: () -> Hash[Integer, Hash[Symbol, [ :shift, Integer ] | [ :reduce, Integer? ] | [ :accept ]]]
 
@@ -45,8 +60,20 @@ module Rusa
       # : (Object) -> Object
       def plain_object: (Object) -> Object
 
+      # : () -> Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
+      def action_table_index: () -> Hash[Integer, Hash[Symbol, [ :shift, Integer ] | [ :reduce, Integer? ] | [ :accept ]]]
+
+      # : () -> Array[Grammar::TerminalSymbol]
+      def token_terminals: () -> Array[Grammar::TerminalSymbol]
+
       # : () -> String
       def action_cases: () -> String
+
+      # : (Grammar::Production) -> String
+      def action_case_for: (Grammar::Production) -> String
+
+      # : (Grammar::Production) -> String
+      def action_body_for: (Grammar::Production) -> String
 
       # : (String?) -> String?
       def normalize_action_source: (String?) -> String?

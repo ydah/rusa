@@ -4,6 +4,14 @@ module Rusa
   module Grammar
     # Captures Ruby block source so semantic actions can be emitted into generated parsers.
     module ActionCapture
+      BLOCK_OPENERS: untyped
+
+      PUSH_TOKENS: untyped
+
+      POP_TOKENS: untyped
+
+      BLOCK_KEYWORDS: untyped
+
       # : (Proc) -> String?
       def self?.capture: (Proc) -> String?
 
@@ -21,6 +29,18 @@ module Rusa
 
       # : (String, [Integer, Integer]) -> Integer
       def self?.offset_for: (String, [ Integer, Integer ]) -> Integer
+
+      # : (Array[[[Integer, Integer], Symbol, String, Ripper::Lexer::State]], Integer) -> Array[[[Integer, Integer], Symbol, String, Ripper::Lexer::State]]
+      def self?.block_tokens_from: (Array[[ [ Integer, Integer ], Symbol, String, Ripper::Lexer::State ]], Integer) -> Array[[ [ Integer, Integer ], Symbol, String, Ripper::Lexer::State ]]
+
+      # : (String) -> Array[Integer]
+      def self?.cached_line_offsets: (String) -> Array[Integer]
+
+      # : () -> Hash[Integer, Array[Integer]]
+      def self?.line_offsets_cache: () -> Hash[Integer, Array[Integer]]
+
+      # : (String) -> Array[Integer]
+      def self?.build_line_offsets: (String) -> Array[Integer]
     end
   end
 end

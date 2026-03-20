@@ -41,7 +41,10 @@ module Rusa
 
               matched = consume_token(chunk)
               unless matched
-                raise ParseError, "Unexpected character #{input[pos].inspect}#{position_suffix(line, column)}"
+                message =
+                  "Unexpected character #{input[pos].inspect}" \
+                  "#{position_suffix(line, column)}"
+                raise ParseError, message
               end
 
               name, lexeme = matched
@@ -65,12 +68,7 @@ module Rusa
               action = ACTION_TABLE.dig(state, token.type)
 
               unless action
-                expected = ACTION_TABLE.fetch(state, {}).keys.reject { |name| name == :$end }
-                context = tokens[[position - 2, 0].max, 5].compact.map { |entry| entry.value || entry.type }.join(" ")
-
-                raise ParseError,
-                  "Unexpected #{token.type}#{position_suffix(token.line, token.column)}. " \
-                  "Expected: #{expected.join(', ')}. Context: #{context}"
+                raise ParseError, unexpected_token_message(state, token, tokens, position)
               end
 
               case action[0]
@@ -154,11 +152,37 @@ module Rusa
 
             args
           end
+
+          def unexpected_token_message(state, token, tokens, position)
+            expected = expected_tokens_for(state)
+            context = context_for(tokens, position)
+
+            "Unexpected #{token.type}#{position_suffix(token.line, token.column)}. " \
+              "Expected: #{expected.join(', ')}. Context: #{context}"
+          end
+
+          def expected_tokens_for(state)
+            ACTION_TABLE.fetch(state, {}).keys.reject { |name| name == :$end }
+          end
+
+          def context_for(tokens, position)
+            tokens
+              .slice([position - 2, 0].max, 5)
+              .to_a
+              .map { |entry| entry.value || entry.type }
+              .join(" ")
+          end
         end
       RUBY
 
       #: (Grammar::Grammar, Analysis::LALRTable, ?class_name: String, ?compact: bool, ?line_tracking: bool) -> void
-      def initialize(grammar, lalr_table, class_name: "Parser", compact: false, line_tracking: true)
+      def initialize(
+        grammar,
+        lalr_table,
+        class_name: "Parser",
+        compact: false,
+        line_tracking: true
+      )
         @grammar = grammar
         @table = lalr_table
         @class_name = class_name
@@ -186,22 +210,45 @@ module Rusa
           compact: compact,
           class_name: class_name,
           line_tracking: line_tracking,
-          action_table_source: serialize(action_table_payload),
-          goto_table_source: serialize(plain_object(table.goto_table)),
-          productions_source: serialize(production_payload),
-          token_patterns_source: serialize(token_payload),
-          skip_patterns_source: serialize(skip_payload),
+          action_table_source: serialized_action_table,
+          goto_table_source: serialized_plain_object(table.goto_table),
+          productions_source: serialized_productions,
+          token_patterns_source: serialized_tokens,
+          skip_patterns_source: serialized_skip_patterns,
           action_cases: action_cases
         }
       end
 
+      #: () -> String
+      def serialized_action_table
+        serialize(action_table_payload)
+      end
+
+      #: () -> String
+      def serialized_productions
+        serialize(production_payload)
+      end
+
+      #: () -> String
+      def serialized_tokens
+        serialize(token_payload)
+      end
+
+      #: () -> String
+      def serialized_skip_patterns
+        serialize(skip_payload)
+      end
+
+      #: (Object) -> String
+      def serialized_plain_object(object)
+        serialize(plain_object(object))
+      end
+
       #: () -> Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
       def action_table_payload
-        payload = {} #: Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
-        table.action_table.each do |state_id, actions|
+        table.action_table.each_with_object(action_table_index) do |(state_id, actions), payload|
           payload[state_id] = actions.transform_values(&:to_a)
         end
-        payload
       end
 
       #: () -> Array[[Symbol, Integer]]
@@ -213,9 +260,7 @@ module Rusa
 
       #: () -> Array[[Symbol, Regexp]]
       def token_payload
-        grammar.terminals.values.reject { |terminal| terminal.name == Grammar::Grammar::END_OF_INPUT }.map do |terminal|
-          [terminal.name, terminal.pattern]
-        end
+        token_terminals.map { |terminal| [terminal.name, terminal.pattern] }
       end
 
       #: () -> Array[Regexp]
@@ -247,13 +292,34 @@ module Rusa
         end
       end
 
+      #: () -> Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
+      def action_table_index
+        {} #: Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
+      end
+
+      #: () -> Array[Grammar::TerminalSymbol]
+      def token_terminals
+        grammar.terminals.values.reject do |terminal|
+          terminal.name == Grammar::Grammar::END_OF_INPUT
+        end
+      end
+
       #: () -> String
       def action_cases
-        grammar.productions.map do |production|
-          source = normalize_action_source(production.action_source)
-          body = source ? "(#{source}).call(*args)" : "default_semantic_action(args)"
-          "      when #{production.id} then #{body}"
-        end.join("\n")
+        grammar.productions.map { |production| action_case_for(production) }.join("\n")
+      end
+
+      #: (Grammar::Production) -> String
+      def action_case_for(production)
+        "      when #{production.id} then #{action_body_for(production)}"
+      end
+
+      #: (Grammar::Production) -> String
+      def action_body_for(production)
+        source = normalize_action_source(production.action_source)
+        return "default_semantic_action(args)" unless source
+
+        "(#{source}).call(*args)"
       end
 
       #: (String?) -> String?

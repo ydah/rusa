@@ -72,11 +72,32 @@ module Rusa
 
       private
 
+      # : (Symbol) -> String
+      def duplicate_nonterminal_message: (Symbol) -> String
+
+      # : () -> Symbol
+      def required_start_symbol: () -> Symbol
+
+      # : () -> Array[Symbol]
+      def undefined_symbols: () -> Array[Symbol]
+
+      # : (Production) -> Array[Symbol]
+      def undefined_symbols_in: (Production) -> Array[Symbol]
+
+      # : (Symbol) -> bool
+      def defined_symbol?: (Symbol) -> bool
+
+      # : () -> Array[String]
+      def unreachable_warnings: () -> Array[String]
+
       # : () -> Array[Production]
       def reindex_productions!: () -> Array[Production]
 
       # : () -> Array[Symbol]
       def unreachable_nonterminals: () -> Array[Symbol]
+
+      # : (Symbol, Array[Symbol]) -> Array[Symbol]
+      def next_reachable_nonterminals: (Symbol, Array[Symbol]) -> Array[Symbol]
     end
   end
 end

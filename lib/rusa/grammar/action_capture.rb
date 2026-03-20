@@ -6,6 +6,13 @@ module Rusa
   module Grammar
     # Captures Ruby block source so semantic actions can be emitted into generated parsers.
     module ActionCapture
+      BLOCK_OPENERS = %i[on_lbrace].freeze
+      PUSH_TOKENS = %i[on_lbrace on_lbracket on_lparen].freeze
+      POP_TOKENS = %i[on_rbrace on_rbracket on_rparen].freeze
+      BLOCK_KEYWORDS = %w[
+        do begin case class module def if unless while until for
+      ].freeze
+
       module_function
 
       #: (Proc) -> String?
@@ -31,7 +38,7 @@ module Rusa
 
         stack = [] #: Array[[Symbol, String]]
         start_offset = nil
-        block_tokens = tokens[opener_index..] || [] #: Array[[[Integer, Integer], Symbol, String, Ripper::Lexer::State]]
+        block_tokens = block_tokens_from(tokens, opener_index)
 
         block_tokens.each do |token|
           position, type, text, = token
@@ -55,14 +62,14 @@ module Rusa
 
       #: (Symbol, String) -> bool
       def block_opener?(type, text)
-        type == :on_lbrace || (type == :on_kw && text == "do")
+        BLOCK_OPENERS.include?(type) || (type == :on_kw && text == "do")
       end
 
       #: (Symbol, String) -> Symbol?
       def structural_event(type, text)
-        return :push if [:on_lbrace, :on_lbracket, :on_lparen].include?(type)
-        return :push if type == :on_kw && ["do", "begin", "case", "class", "module", "def", "if", "unless", "while", "until", "for"].include?(text)
-        return :pop if [:on_rbrace, :on_rbracket, :on_rparen].include?(type)
+        return :push if PUSH_TOKENS.include?(type)
+        return :push if type == :on_kw && BLOCK_KEYWORDS.include?(text)
+        return :pop if POP_TOKENS.include?(type)
         return :pop if type == :on_kw && text == "end"
 
         nil
@@ -85,17 +92,36 @@ module Rusa
       #: (String, [Integer, Integer]) -> Integer
       def offset_for(source, position)
         line_number, column = position
-        line_offsets = (@line_offsets_cache ||= {}) #: Hash[Integer, Array[Integer]]
-        line_offsets[source.object_id] ||= begin
-          offsets = [0]
-          source.each_line.reduce(0) do |acc, line|
-            offsets << acc + line.length
-            acc + line.length
-          end
-          offsets
+        line_offsets = cached_line_offsets(source)
+
+        line_offsets[line_number - 1] + column
+      end
+
+      #: (Array[[[Integer, Integer], Symbol, String, Ripper::Lexer::State]], Integer) -> Array[[[Integer, Integer], Symbol, String, Ripper::Lexer::State]]
+      def block_tokens_from(tokens, opener_index)
+        tokens[opener_index..] || []
+      end
+
+      #: (String) -> Array[Integer]
+      def cached_line_offsets(source)
+        line_offsets_cache[source.object_id] ||= build_line_offsets(source)
+      end
+
+      #: () -> Hash[Integer, Array[Integer]]
+      def line_offsets_cache
+        @line_offsets_cache ||= {} #: Hash[Integer, Array[Integer]]
+      end
+
+      #: (String) -> Array[Integer]
+      def build_line_offsets(source)
+        offsets = [0]
+
+        source.each_line.reduce(0) do |acc, line|
+          offsets << acc + line.length
+          acc + line.length
         end
 
-        line_offsets[source.object_id][line_number - 1] + column
+        offsets
       end
     end
   end

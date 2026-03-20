@@ -12,7 +12,13 @@ module Rusa
       attr_accessor :action_source #: String?
 
       #: (Symbol | String, Array[Symbol | String], ?Proc?, ?context_precedence: Symbol | String?, ?action_source: String?) -> void
-      def initialize(lhs, rhs, action = nil, context_precedence: nil, action_source: nil)
+      def initialize(
+        lhs,
+        rhs,
+        action = nil,
+        context_precedence: nil,
+        action_source: nil
+      )
         @lhs = lhs.to_sym
         @rhs = rhs.map(&:to_sym).freeze
         @action = action
