@@ -43,6 +43,7 @@ module Rusa
 
       attr_reader :grammar #: Grammar::Grammar
 
+      #: () -> void
       def initialize_sets
         grammar.terminals.each_key do |name|
           first_sets[name] = Set[name]
@@ -54,6 +55,7 @@ module Rusa
         end
       end
 
+      #: () -> void
       def compute_first_sets
         loop do
           changed = false
@@ -74,6 +76,7 @@ module Rusa
         end
       end
 
+      #: () -> void
       def compute_follow_sets
         start_symbol = grammar.start_symbol or raise NoStartSymbolError, "start symbol is not set"
         follow_sets[start_symbol].add(Grammar::Grammar::END_OF_INPUT)

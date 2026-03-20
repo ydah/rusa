@@ -2,38 +2,64 @@
 
 module Rusa
   module Analysis
-    class ConflictReport < Struct[untyped]
-      attr_accessor state_id(): untyped
+    class ConflictReport
+      attr_reader state_id: Integer
 
-      attr_accessor lookahead(): untyped
+      attr_reader lookahead: Symbol
 
-      attr_accessor existing_action(): untyped
+      attr_reader existing_action: Shift | Reduce | Accept
 
-      attr_accessor new_action(): untyped
+      attr_reader new_action: Shift | Reduce | Accept
 
-      attr_accessor resolved_action(): untyped
+      attr_reader resolved_action: Shift | Reduce | Accept | nil
 
-      attr_accessor message(): untyped
+      attr_reader message: String
 
-      def self.new: (?state_id: untyped, ?lookahead: untyped, ?existing_action: untyped, ?new_action: untyped, ?resolved_action: untyped, ?message: untyped) -> instance
-                  | ({ ?state_id: untyped, ?lookahead: untyped, ?existing_action: untyped, ?new_action: untyped, ?resolved_action: untyped, ?message: untyped }) -> instance
+      # @rbs state_id: Integer
+      # @rbs lookahead: Symbol
+      # @rbs existing_action: Shift | Reduce | Accept
+      # @rbs new_action: Shift | Reduce | Accept
+      # @rbs resolved_action: Shift | Reduce | Accept | nil
+      # @rbs message: String
+      # @rbs return: void
+      def initialize: (state_id: Integer, lookahead: Symbol, existing_action: Shift | Reduce | Accept, new_action: Shift | Reduce | Accept, resolved_action: Shift | Reduce | Accept | nil, message: String) -> void
     end
 
     # ConflictResolver applies precedence and associativity rules to ACTION conflicts.
     class ConflictResolver
-      def resolve: (untyped existing_action, untyped new_action, untyped lookahead, untyped grammar, state_id: untyped, productions_by_id: untyped) -> untyped
+      # @rbs existing_action: Shift | Reduce | Accept
+      # @rbs new_action: Shift | Reduce | Accept
+      # @rbs lookahead: Symbol
+      # @rbs grammar: Grammar::Grammar
+      # @rbs state_id: Integer
+      # @rbs productions_by_id: Hash[Integer?, Grammar::Production]
+      # @rbs return: [Shift | Reduce | Accept | nil, ConflictReport]
+      def resolve: (Shift | Reduce | Accept existing_action, Shift | Reduce | Accept new_action, Symbol lookahead, Grammar::Grammar grammar, state_id: Integer, productions_by_id: Hash[Integer?, Grammar::Production]) -> [ Shift | Reduce | Accept | nil, ConflictReport ]
 
       private
 
-      def resolve_shift_reduce: (untyped shift_action, untyped reduce_action, untyped lookahead, untyped grammar, untyped productions_by_id, untyped state_id) -> untyped
+      # @rbs shift_action: Shift
+      # @rbs reduce_action: Reduce
+      # @rbs lookahead: Symbol
+      # @rbs grammar: Grammar::Grammar
+      # @rbs productions_by_id: Hash[Integer?, Grammar::Production]
+      # @rbs state_id: Integer
+      # @rbs return: ConflictReport
+      def resolve_shift_reduce: (Shift shift_action, Reduce reduce_action, Symbol lookahead, Grammar::Grammar grammar, Hash[Integer?, Grammar::Production] productions_by_id, Integer state_id) -> ConflictReport
 
-      def compare_precedences: (untyped shift_action, untyped reduce_action, untyped shift_precedence, untyped reduce_precedence) -> untyped
+      # @rbs shift_action: Shift
+      # @rbs reduce_action: Reduce
+      # @rbs shift_precedence: Grammar::Precedence
+      # @rbs reduce_precedence: Grammar::Precedence
+      # @rbs return: [Shift | Reduce | nil, String]
+      def compare_precedences: (Shift shift_action, Reduce reduce_action, Grammar::Precedence shift_precedence, Grammar::Precedence reduce_precedence) -> [ Shift | Reduce | nil, String ]
 
-      def resolve_reduce_reduce: (untyped existing_action, untyped new_action, untyped lookahead, untyped state_id) -> untyped
-
-      def shift?: (untyped action) -> untyped
-
-      def reduce?: (untyped action) -> untyped
+      # @rbs existing_action: Reduce
+      # @rbs new_action: Reduce
+      # @rbs lookahead: Symbol
+      # @rbs state_id: Integer
+      # @rbs return: ConflictReport
+      def resolve_reduce_reduce: (Reduce existing_action, Reduce new_action, Symbol lookahead, Integer state_id) -> ConflictReport
     end
   end
 end

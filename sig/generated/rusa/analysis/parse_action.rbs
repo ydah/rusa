@@ -10,11 +10,12 @@ module Rusa
       # @rbs return: void
       def initialize: (Integer state) -> void
 
-      # : () -> Array[Integer | Symbol]
-      def to_a: () -> Array[Integer | Symbol]
+      # : () -> [:shift, Integer]
+      def to_a: () -> [ :shift, Integer ]
 
-      # : (untyped) -> bool
-      def ==: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
+      def ==: (Object other) -> bool
 
       alias eql? ==
 
@@ -29,11 +30,12 @@ module Rusa
       # @rbs return: void
       def initialize: (Integer? production_id) -> void
 
-      # : () -> Array[Integer | Symbol | nil]
-      def to_a: () -> Array[Integer | Symbol | nil]
+      # : () -> [:reduce, Integer?]
+      def to_a: () -> [ :reduce, Integer? ]
 
-      # : (untyped) -> bool
-      def ==: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
+      def ==: (Object other) -> bool
 
       alias eql? ==
 
@@ -45,11 +47,12 @@ module Rusa
       # : () -> void
       def initialize: () -> void
 
-      # : () -> Array[Symbol]
-      def to_a: () -> Array[Symbol]
+      # : () -> [:accept]
+      def to_a: () -> [ :accept ]
 
-      # : (untyped) -> bool
-      def ==: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
+      def ==: (Object other) -> bool
 
       alias eql? ==
 

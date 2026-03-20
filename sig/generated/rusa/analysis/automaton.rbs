@@ -16,9 +16,12 @@ module Rusa
 
       attr_reader grammar: Grammar::Grammar
 
-      def build: () -> untyped
+      # : () -> void
+      def build: () -> void
 
-      def kernel_key: (untyped items) -> untyped
+      # @rbs items: Enumerable[Item]
+      # @rbs return: Array[Array[Integer?]]
+      def kernel_key: (Enumerable[Item] items) -> Array[Array[Integer?]]
     end
   end
 end

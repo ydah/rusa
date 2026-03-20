@@ -6,39 +6,58 @@ module Rusa
     class CodeGenerator
       TEMPLATE: ::String
 
-      def initialize: (untyped grammar, untyped lalr_table, ?untyped options) -> untyped
+      # @rbs grammar: Grammar::Grammar
+      # @rbs lalr_table: Analysis::LALRTable
+      # @rbs class_name: String
+      # @rbs compact: bool
+      # @rbs line_tracking: bool
+      # @rbs return: void
+      def initialize: (Grammar::Grammar grammar, Analysis::LALRTable lalr_table, ?class_name: String, ?compact: bool, ?line_tracking: bool) -> void
 
-      def generate: () -> untyped
+      # : () -> String
+      def generate: () -> String
 
       private
 
-      attr_reader grammar: untyped
+      attr_reader grammar: Grammar::Grammar
 
-      attr_reader table: untyped
+      attr_reader table: Analysis::LALRTable
 
-      attr_reader class_name: untyped
+      attr_reader class_name: String
 
-      attr_reader compact: untyped
+      attr_reader compact: bool
 
-      attr_reader line_tracking: untyped
+      attr_reader line_tracking: bool
 
-      def template_context: () -> untyped
+      # : () -> Hash[Symbol, String | bool]
+      def template_context: () -> Hash[Symbol, String | bool]
 
-      def action_table_payload: () -> untyped
+      # : () -> Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
+      def action_table_payload: () -> Hash[Integer, Hash[Symbol, [ :shift, Integer ] | [ :reduce, Integer? ] | [ :accept ]]]
 
-      def production_payload: () -> untyped
+      # : () -> Array[[Symbol, Integer]]
+      def production_payload: () -> Array[[ Symbol, Integer ]]
 
-      def token_payload: () -> untyped
+      # : () -> Array[[Symbol, Regexp]]
+      def token_payload: () -> Array[[ Symbol, Regexp ]]
 
-      def skip_payload: () -> untyped
+      # : () -> Array[Regexp]
+      def skip_payload: () -> Array[Regexp]
 
-      def serialize: (untyped object) -> untyped
+      # @rbs object: Object
+      # @rbs return: String
+      def serialize: (Object object) -> String
 
-      def plain_object: (untyped object) -> untyped
+      # @rbs object: Object
+      # @rbs return: Object
+      def plain_object: (Object object) -> Object
 
-      def action_cases: () -> untyped
+      # : () -> String
+      def action_cases: () -> String
 
-      def normalize_action_source: (untyped source) -> untyped
+      # @rbs source: String?
+      # @rbs return: String?
+      def normalize_action_source: (String? source) -> String?
     end
   end
 end

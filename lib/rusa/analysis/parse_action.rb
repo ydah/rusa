@@ -13,12 +13,13 @@ module Rusa
         freeze
       end
 
-      #: () -> Array[Integer | Symbol]
+      #: () -> [:shift, Integer]
       def to_a
         [:shift, state]
       end
 
-      #: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
       def ==(other)
         other.is_a?(self.class) && other.state == state
       end
@@ -40,12 +41,13 @@ module Rusa
         freeze
       end
 
-      #: () -> Array[Integer | Symbol | nil]
+      #: () -> [:reduce, Integer?]
       def to_a
         [:reduce, production_id]
       end
 
-      #: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
       def ==(other)
         other.is_a?(self.class) && other.production_id == production_id
       end
@@ -63,12 +65,13 @@ module Rusa
         freeze
       end
 
-      #: () -> Array[Symbol]
+      #: () -> [:accept]
       def to_a
         [:accept]
       end
 
-      #: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
       def ==(other)
         other.is_a?(self.class)
       end

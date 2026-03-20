@@ -42,7 +42,8 @@ module Rusa
           [production.id, dot]
         end
 
-        #: (untyped) -> bool
+        # @rbs other: Object
+        # @rbs return: bool
         def ==(other)
           other.is_a?(self.class) &&
             other.production.id == production.id &&
@@ -145,12 +146,14 @@ module Rusa
       attr_reader :first_follow #: FirstFollow
       attr_reader :resolver #: ConflictResolver
 
+      #: () -> void
       def build_tables
         canonical_states, canonical_transitions = build_canonical_automaton
         merge_states(canonical_states, canonical_transitions)
         populate_tables
       end
 
+      #: () -> [Array[Set[LR1Item]], Hash[Integer, Hash[Symbol, Integer]]]
       def build_canonical_automaton
         start_item = LR1Item.new(grammar.augmented_production, 0, Grammar::Grammar::END_OF_INPUT)
         state0 = lr1_closure(Set[start_item])
@@ -187,6 +190,8 @@ module Rusa
         [states, transitions]
       end
 
+      # @rbs items: Enumerable[LR1Item]
+      # @rbs return: Set[LR1Item]
       def lr1_closure(items)
         result = items.to_set
 
@@ -217,15 +222,20 @@ module Rusa
         result
       end
 
+      # @rbs items: Enumerable[LR1Item]
+      # @rbs return: Array[Array[Integer | nil | Symbol]]
       def lr1_state_key(items)
         items.map { |item| [item.production.id, item.dot, item.lookahead] }.sort.freeze
       end
 
+      # @rbs canonical_states: Array[Set[LR1Item]]
+      # @rbs canonical_transitions: Hash[Integer, Hash[Symbol, Integer]]
+      # @rbs return: void
       def merge_states(canonical_states, canonical_transitions)
         merged_ids = {} #: Hash[Integer, Integer]
         grouped_states = Hash.new do |hash, key|
           hash[key] = [] #: Array[Integer]
-        end #: Hash[Array[[Integer?, Integer]], Array[Integer]]
+        end #: Hash[Array[Array[Integer?]], Array[Integer]]
 
         canonical_states.each_with_index do |items, index|
           grouped_states[lr0_core_key(items)] << index
@@ -255,10 +265,13 @@ module Rusa
         end
       end
 
+      # @rbs items: Enumerable[LR1Item]
+      # @rbs return: Array[Array[Integer?]]
       def lr0_core_key(items)
         items.map(&:core).sort.freeze
       end
 
+      #: () -> void
       def populate_tables
         productions_by_id = {} #: Hash[Integer?, Grammar::Production]
         grammar.productions.each do |production|
@@ -293,6 +306,11 @@ module Rusa
         end
       end
 
+      # @rbs state_id: Integer
+      # @rbs lookahead: Symbol
+      # @rbs action: Shift | Reduce | Accept
+      # @rbs productions_by_id: Hash[Integer?, Grammar::Production]
+      # @rbs return: void
       def add_action(state_id, lookahead, action, productions_by_id)
         existing = action_table[state_id][lookahead]
         if existing.nil?

@@ -16,7 +16,8 @@ module Rusa
         freeze
       end
 
-      #: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
       def ==(other)
         other.is_a?(self.class) && other.level == level && other.associativity == associativity
       end

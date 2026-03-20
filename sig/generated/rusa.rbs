@@ -1,7 +1,7 @@
 # Generated from lib/rusa.rb with RBS::Inline
 
 module Rusa
-  # @rbs &block: ?() -> untyped
+  # @rbs &block: ?() -> void
   # @rbs return: Grammar::Grammar
-  def self.grammar: () ?{ () -> untyped } -> Grammar::Grammar
+  def self.grammar: () ?{ () -> void } -> Grammar::Grammar
 end

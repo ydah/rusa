@@ -30,7 +30,8 @@ module Rusa
         dot >= production.rhs.length
       end
 
-      #: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
       def ==(other)
         other.is_a?(self.class) && other.production.id == production.id && other.dot == dot
       end

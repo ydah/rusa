@@ -20,7 +20,8 @@ module Rusa
         @items = self.class.closure(@kernel_items, grammar).freeze
       end
 
-      #: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
       def ==(other)
         other.is_a?(self.class) && other.kernel_items == kernel_items
       end

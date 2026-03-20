@@ -26,19 +26,19 @@ module Rusa
         grammar.add_skip_pattern(anchor_regexp(pattern))
       end
 
-      # @rbs tokens: Array[Symbol | String]
+      # @rbs *tokens: Symbol | String
       # @rbs return: Array[Symbol | String]
       def left(*tokens)
         register_precedence(:left, tokens)
       end
 
-      # @rbs tokens: Array[Symbol | String]
+      # @rbs *tokens: Symbol | String
       # @rbs return: Array[Symbol | String]
       def right(*tokens)
         register_precedence(:right, tokens)
       end
 
-      # @rbs tokens: Array[Symbol | String]
+      # @rbs *tokens: Symbol | String
       # @rbs return: Array[Symbol | String]
       def nonassoc(*tokens)
         register_precedence(:nonassoc, tokens)
@@ -52,7 +52,7 @@ module Rusa
       end
 
       # @rbs name: Symbol | String
-      # @rbs &block: ?() -> untyped
+      # @rbs &block: ?() -> void
       # @rbs return: void
       def rule(name, &block)
         raise InvalidGrammarError, "nested rule declarations are not supported" if @current_rule
@@ -65,8 +65,8 @@ module Rusa
         @current_rule = nil
       end
 
-      # @rbs symbols: Array[Symbol | String]
-      # @rbs &action: ?(*untyped) -> untyped
+      # @rbs *symbols: Symbol | String
+      # @rbs &action: ?(*Object) -> Object
       # @rbs return: AltBuilder
       def alt(*symbols, &action)
         raise InvalidGrammarError, "alt must be declared inside rule" unless @current_rule

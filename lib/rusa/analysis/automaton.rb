@@ -22,6 +22,7 @@ module Rusa
 
       attr_reader :grammar #: Grammar::Grammar
 
+      #: () -> void
       def build
         start_item = Item.new(grammar.augmented_production, 0)
         state0 = ItemSet.new(0, [start_item], grammar)
@@ -51,6 +52,8 @@ module Rusa
         end
       end
 
+      # @rbs items: Enumerable[Item]
+      # @rbs return: Array[Array[Integer?]]
       def kernel_key(items)
         items.map { |item| [item.production.id, item.dot] }.sort.freeze
       end

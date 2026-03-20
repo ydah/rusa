@@ -16,8 +16,9 @@ module Rusa
       # @rbs return: void
       def initialize: (Integer id, Enumerable[Item] kernel_items, Grammar::Grammar grammar) -> void
 
-      # : (untyped) -> bool
-      def ==: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
+      def ==: (Object other) -> bool
 
       alias eql? ==
 

@@ -22,11 +22,14 @@ module Rusa
 
       attr_reader grammar: Grammar::Grammar
 
-      def initialize_sets: () -> untyped
+      # : () -> void
+      def initialize_sets: () -> void
 
-      def compute_first_sets: () -> untyped
+      # : () -> void
+      def compute_first_sets: () -> void
 
-      def compute_follow_sets: () -> untyped
+      # : () -> void
+      def compute_follow_sets: () -> void
     end
   end
 end

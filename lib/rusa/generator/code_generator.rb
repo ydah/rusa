@@ -157,22 +157,34 @@ module Rusa
         end
       RUBY
 
-      def initialize(grammar, lalr_table, options = {})
+      # @rbs grammar: Grammar::Grammar
+      # @rbs lalr_table: Analysis::LALRTable
+      # @rbs class_name: String
+      # @rbs compact: bool
+      # @rbs line_tracking: bool
+      # @rbs return: void
+      def initialize(grammar, lalr_table, class_name: "Parser", compact: false, line_tracking: true)
         @grammar = grammar
         @table = lalr_table
-        @class_name = options[:class_name] || "Parser"
-        @compact = options[:compact] || false
-        @line_tracking = options.fetch(:line_tracking, true)
+        @class_name = class_name
+        @compact = compact
+        @line_tracking = line_tracking
       end
 
+      #: () -> String
       def generate
         ERB.new(TEMPLATE, trim_mode: "-").result_with_hash(template_context)
       end
 
       private
 
-      attr_reader :grammar, :table, :class_name, :compact, :line_tracking
+      attr_reader :grammar #: Grammar::Grammar
+      attr_reader :table #: Analysis::LALRTable
+      attr_reader :class_name #: String
+      attr_reader :compact #: bool
+      attr_reader :line_tracking #: bool
 
+      #: () -> Hash[Symbol, String | bool]
       def template_context
         {
           version: Rusa::VERSION,
@@ -188,30 +200,36 @@ module Rusa
         }
       end
 
+      #: () -> Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
       def action_table_payload
-        plain_object(
-          table.action_table.transform_values do |actions|
-            actions.transform_values(&:to_a)
-          end
-        )
+        payload = {} #: Hash[Integer, Hash[Symbol, [:shift, Integer] | [:reduce, Integer?] | [:accept]]]
+        table.action_table.each do |state_id, actions|
+          payload[state_id] = actions.transform_values(&:to_a)
+        end
+        payload
       end
 
+      #: () -> Array[[Symbol, Integer]]
       def production_payload
         grammar.productions.map do |production|
           [production.lhs, production.rhs.length]
         end
       end
 
+      #: () -> Array[[Symbol, Regexp]]
       def token_payload
         grammar.terminals.values.reject { |terminal| terminal.name == Grammar::Grammar::END_OF_INPUT }.map do |terminal|
           [terminal.name, terminal.pattern]
         end
       end
 
+      #: () -> Array[Regexp]
       def skip_payload
         grammar.skip_patterns
       end
 
+      # @rbs object: Object
+      # @rbs return: String
       def serialize(object)
         return object.inspect unless compact
 
@@ -219,13 +237,16 @@ module Rusa
         "Marshal.load(Base64.decode64(#{encoded.inspect}))"
       end
 
+      # @rbs object: Object
+      # @rbs return: Object
       def plain_object(object)
         case object
         when Hash
-          plain_hash = {} #: Hash[untyped, untyped]
-          object.each_with_object(plain_hash) do |(key, value), memo|
-            memo[key] = plain_object(value)
+          plain_hash = {} #: Hash[Object, Object]
+          object.each do |key, value|
+            plain_hash[key] = plain_object(value)
           end
+          plain_hash
         when Array
           object.map { |entry| plain_object(entry) }
         else
@@ -233,6 +254,7 @@ module Rusa
         end
       end
 
+      #: () -> String
       def action_cases
         grammar.productions.map do |production|
           source = normalize_action_source(production.action_source)
@@ -241,6 +263,8 @@ module Rusa
         end.join("\n")
       end
 
+      # @rbs source: String?
+      # @rbs return: String?
       def normalize_action_source(source)
         return nil unless source
         return source if source.lstrip.start_with?("lambda", "->", "proc")

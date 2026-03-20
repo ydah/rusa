@@ -4,17 +4,33 @@ module Rusa
   module Grammar
     # Captures Ruby block source so semantic actions can be emitted into generated parsers.
     module ActionCapture
-      def self?.capture: (untyped action) -> untyped
+      # @rbs action: Proc
+      # @rbs return: String?
+      def self?.capture: (Proc action) -> String?
 
-      def self?.extract_block: (untyped source) -> untyped
+      # @rbs source: String
+      # @rbs return: String?
+      def self?.extract_block: (String source) -> String?
 
-      def self?.block_opener?: (untyped type, untyped text) -> untyped
+      # @rbs type: Symbol
+      # @rbs text: String
+      # @rbs return: bool
+      def self?.block_opener?: (Symbol type, String text) -> bool
 
-      def self?.structural_event: (untyped type, untyped text) -> untyped
+      # @rbs type: Symbol
+      # @rbs text: String
+      # @rbs return: Symbol?
+      def self?.structural_event: (Symbol type, String text) -> Symbol?
 
-      def self?.closing_token_for: (untyped type, untyped text) -> untyped
+      # @rbs type: Symbol
+      # @rbs text: String
+      # @rbs return: [Symbol, String]
+      def self?.closing_token_for: (Symbol type, String text) -> [ Symbol, String ]
 
-      def self?.offset_for: (untyped source, untyped position) -> untyped
+      # @rbs source: String
+      # @rbs position: [Integer, Integer]
+      # @rbs return: Integer
+      def self?.offset_for: (String source, [ Integer, Integer ] position) -> Integer
     end
   end
 end

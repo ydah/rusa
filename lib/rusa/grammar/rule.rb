@@ -7,13 +7,13 @@ module Rusa
       attr_accessor :id #: Integer?
       attr_accessor :lhs #: Symbol
       attr_accessor :rhs #: Array[Symbol]
-      attr_accessor :action #: untyped
+      attr_accessor :action #: Proc?
       attr_accessor :context_precedence #: Symbol?
       attr_accessor :action_source #: String?
 
       # @rbs lhs: Symbol | String
       # @rbs rhs: Array[Symbol | String]
-      # @rbs action: untyped
+      # @rbs action: Proc?
       # @rbs context_precedence: Symbol | String?
       # @rbs action_source: String?
       # @rbs return: void

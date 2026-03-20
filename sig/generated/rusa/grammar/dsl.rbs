@@ -18,31 +18,31 @@ module Rusa
       # @rbs return: Regexp
       def skip: (Regexp pattern) -> Regexp
 
-      # @rbs tokens: Array[Symbol | String]
+      # @rbs *tokens: Symbol | String
       # @rbs return: Array[Symbol | String]
-      def left: (*untyped tokens) -> Array[Symbol | String]
+      def left: (*Symbol | String tokens) -> Array[Symbol | String]
 
-      # @rbs tokens: Array[Symbol | String]
+      # @rbs *tokens: Symbol | String
       # @rbs return: Array[Symbol | String]
-      def right: (*untyped tokens) -> Array[Symbol | String]
+      def right: (*Symbol | String tokens) -> Array[Symbol | String]
 
-      # @rbs tokens: Array[Symbol | String]
+      # @rbs *tokens: Symbol | String
       # @rbs return: Array[Symbol | String]
-      def nonassoc: (*untyped tokens) -> Array[Symbol | String]
+      def nonassoc: (*Symbol | String tokens) -> Array[Symbol | String]
 
       # @rbs symbol: Symbol | String
       # @rbs return: NonterminalSymbol
       def start: (Symbol | String symbol) -> NonterminalSymbol
 
       # @rbs name: Symbol | String
-      # @rbs &block: ?() -> untyped
+      # @rbs &block: ?() -> void
       # @rbs return: void
-      def rule: (Symbol | String name) ?{ () -> untyped } -> void
+      def rule: (Symbol | String name) ?{ () -> void } -> void
 
-      # @rbs symbols: Array[Symbol | String]
-      # @rbs &action: ?(*untyped) -> untyped
+      # @rbs *symbols: Symbol | String
+      # @rbs &action: ?(*Object) -> Object
       # @rbs return: AltBuilder
-      def alt: (*untyped symbols) ?{ (*untyped) -> untyped } -> AltBuilder
+      def alt: (*Symbol | String symbols) ?{ (*Object) -> Object } -> AltBuilder
 
       private
 

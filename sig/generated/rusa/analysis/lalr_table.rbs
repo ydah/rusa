@@ -29,8 +29,9 @@ module Rusa
         # : () -> [Integer?, Integer]
         def core: () -> [ Integer?, Integer ]
 
-        # : (untyped) -> bool
-        def ==: (untyped) -> bool
+        # @rbs other: Object
+        # @rbs return: bool
+        def ==: (Object other) -> bool
 
         alias eql? ==
 
@@ -98,21 +99,38 @@ module Rusa
 
       attr_reader resolver: ConflictResolver
 
-      def build_tables: () -> untyped
+      # : () -> void
+      def build_tables: () -> void
 
-      def build_canonical_automaton: () -> untyped
+      # : () -> [Array[Set[LR1Item]], Hash[Integer, Hash[Symbol, Integer]]]
+      def build_canonical_automaton: () -> [ Array[Set[LR1Item]], Hash[Integer, Hash[Symbol, Integer]] ]
 
-      def lr1_closure: (untyped items) -> untyped
+      # @rbs items: Enumerable[LR1Item]
+      # @rbs return: Set[LR1Item]
+      def lr1_closure: (Enumerable[LR1Item] items) -> Set[LR1Item]
 
-      def lr1_state_key: (untyped items) -> untyped
+      # @rbs items: Enumerable[LR1Item]
+      # @rbs return: Array[Array[Integer | nil | Symbol]]
+      def lr1_state_key: (Enumerable[LR1Item] items) -> Array[Array[Integer | nil | Symbol]]
 
-      def merge_states: (untyped canonical_states, untyped canonical_transitions) -> untyped
+      # @rbs canonical_states: Array[Set[LR1Item]]
+      # @rbs canonical_transitions: Hash[Integer, Hash[Symbol, Integer]]
+      # @rbs return: void
+      def merge_states: (Array[Set[LR1Item]] canonical_states, Hash[Integer, Hash[Symbol, Integer]] canonical_transitions) -> void
 
-      def lr0_core_key: (untyped items) -> untyped
+      # @rbs items: Enumerable[LR1Item]
+      # @rbs return: Array[Array[Integer?]]
+      def lr0_core_key: (Enumerable[LR1Item] items) -> Array[Array[Integer?]]
 
-      def populate_tables: () -> untyped
+      # : () -> void
+      def populate_tables: () -> void
 
-      def add_action: (untyped state_id, untyped lookahead, untyped action, untyped productions_by_id) -> untyped
+      # @rbs state_id: Integer
+      # @rbs lookahead: Symbol
+      # @rbs action: Shift | Reduce | Accept
+      # @rbs productions_by_id: Hash[Integer?, Grammar::Production]
+      # @rbs return: void
+      def add_action: (Integer state_id, Symbol lookahead, Shift | Reduce | Accept action, Hash[Integer?, Grammar::Production] productions_by_id) -> void
     end
   end
 end

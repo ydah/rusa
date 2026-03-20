@@ -8,9 +8,11 @@ module Rusa
     module ActionCapture
       module_function
 
+      # @rbs action: Proc
+      # @rbs return: String?
       def capture(action)
         file, line = action.source_location
-        return nil unless file && File.file?(file)
+        return nil unless file && line && File.file?(file)
 
         source = File.readlines(file)[(line - 1)..]&.join
         return nil unless source
@@ -19,6 +21,8 @@ module Rusa
         block_source ? "lambda #{block_source}" : nil
       end
 
+      # @rbs source: String
+      # @rbs return: String?
       def extract_block(source)
         tokens = Ripper.lex(source)
         opener_index = tokens.index do |token|
@@ -51,10 +55,16 @@ module Rusa
         nil
       end
 
+      # @rbs type: Symbol
+      # @rbs text: String
+      # @rbs return: bool
       def block_opener?(type, text)
         type == :on_lbrace || (type == :on_kw && text == "do")
       end
 
+      # @rbs type: Symbol
+      # @rbs text: String
+      # @rbs return: Symbol?
       def structural_event(type, text)
         return :push if [:on_lbrace, :on_lbracket, :on_lparen].include?(type)
         return :push if type == :on_kw && ["do", "begin", "case", "class", "module", "def", "if", "unless", "while", "until", "for"].include?(text)
@@ -64,6 +74,9 @@ module Rusa
         nil
       end
 
+      # @rbs type: Symbol
+      # @rbs text: String
+      # @rbs return: [Symbol, String]
       def closing_token_for(type, text)
         case [type, text]
         when [:on_lbrace, "{"]
@@ -77,6 +90,9 @@ module Rusa
         end
       end
 
+      # @rbs source: String
+      # @rbs position: [Integer, Integer]
+      # @rbs return: Integer
       def offset_for(source, position)
         line_number, column = position
         line_offsets = (@line_offsets_cache ||= {}) #: Hash[Integer, Array[Integer]]

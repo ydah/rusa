@@ -26,7 +26,8 @@ module Rusa
         false
       end
 
-      #: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
       def ==(other)
         other.is_a?(self.class) && other.name == name
       end
@@ -59,7 +60,8 @@ module Rusa
         true
       end
 
-      #: (untyped) -> bool
+      # @rbs other: Object
+      # @rbs return: bool
       def ==(other)
         other.is_a?(self.class) && other.name == name
       end
