@@ -51,7 +51,7 @@ end
 Generate a parser:
 
 ```bash
-bin/rusa generate examples/calc.rb -o calc_parser.rb --class CalcParser
+exe/rusa generate examples/calc.rb -o calc_parser.rb --class CalcParser
 ```
 
 Use the generated parser:
@@ -128,19 +128,19 @@ alt(:MINUS, :expr).prec(:UMINUS).action("[:neg, _2]")
 Generate a parser:
 
 ```bash
-bin/rusa generate GRAMMAR.rb [-o OUTPUT.rb] [--class NAME] [--compact] [--verbose] [--no-line-tracking]
+exe/rusa generate GRAMMAR.rb [-o OUTPUT.rb] [--class NAME] [--compact] [--verbose] [--no-line-tracking]
 ```
 
 Inspect conflicts and warnings:
 
 ```bash
-bin/rusa report GRAMMAR.rb
+exe/rusa report GRAMMAR.rb
 ```
 
 Validate a grammar:
 
 ```bash
-bin/rusa check GRAMMAR.rb
+exe/rusa check GRAMMAR.rb
 ```
 
 ## Examples
