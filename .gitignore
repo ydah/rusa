@@ -7,6 +7,8 @@
 /pkg/
 /spec/reports/
 /tmp/
+.gem_rbs_collection/
+.steep/
 .rspec_status
 Gemfile.lock
 *.bundle

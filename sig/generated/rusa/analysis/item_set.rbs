@@ -1,0 +1,36 @@
+# Generated from lib/rusa/analysis/item_set.rb with RBS::Inline
+
+module Rusa
+  module Analysis
+    # ItemSet is a parser state identified by its LR(0) kernel items.
+    class ItemSet
+      attr_reader id: Integer
+
+      attr_reader items: Set[Item]
+
+      attr_reader kernel_items: Set[Item]
+
+      # @rbs id: Integer
+      # @rbs kernel_items: Enumerable[Item]
+      # @rbs grammar: Grammar::Grammar
+      # @rbs return: void
+      def initialize: (Integer id, Enumerable[Item] kernel_items, Grammar::Grammar grammar) -> void
+
+      # : (untyped) -> bool
+      def ==: (untyped) -> bool
+
+      alias eql? ==
+
+      # : () -> Integer
+      def hash: () -> Integer
+
+      # : () -> String
+      def to_s: () -> String
+
+      # @rbs kernel_items: Enumerable[Item]
+      # @rbs grammar: Grammar::Grammar
+      # @rbs return: Set[Item]
+      def self.closure: (Enumerable[Item] kernel_items, Grammar::Grammar grammar) -> Set[Item]
+    end
+  end
+end

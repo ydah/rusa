@@ -1,0 +1,44 @@
+# Generated from lib/rusa/generator/code_generator.rb with RBS::Inline
+
+module Rusa
+  module Generator
+    # CodeGenerator emits a standalone Ruby parser class.
+    class CodeGenerator
+      TEMPLATE: ::String
+
+      def initialize: (untyped grammar, untyped lalr_table, ?untyped options) -> untyped
+
+      def generate: () -> untyped
+
+      private
+
+      attr_reader grammar: untyped
+
+      attr_reader table: untyped
+
+      attr_reader class_name: untyped
+
+      attr_reader compact: untyped
+
+      attr_reader line_tracking: untyped
+
+      def template_context: () -> untyped
+
+      def action_table_payload: () -> untyped
+
+      def production_payload: () -> untyped
+
+      def token_payload: () -> untyped
+
+      def skip_payload: () -> untyped
+
+      def serialize: (untyped object) -> untyped
+
+      def plain_object: (untyped object) -> untyped
+
+      def action_cases: () -> untyped
+
+      def normalize_action_source: (untyped source) -> untyped
+    end
+  end
+end

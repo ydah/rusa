@@ -4,18 +4,23 @@ module Rusa
   module Analysis
     # Automaton builds the canonical LR(0) state graph.
     class Automaton
-      attr_reader :states, :transitions
+      attr_reader :states #: Array[ItemSet]
+      attr_reader :transitions #: Hash[Integer, Hash[Symbol, Integer]]
 
+      # @rbs grammar: Grammar::Grammar
+      # @rbs return: void
       def initialize(grammar)
         @grammar = grammar
         @states = []
-        @transitions = Hash.new { |hash, key| hash[key] = {} }
+        @transitions = Hash.new do |hash, key|
+          hash[key] = {} #: Hash[Symbol, Integer]
+        end
         build
       end
 
       private
 
-      attr_reader :grammar
+      attr_reader :grammar #: Grammar::Grammar
 
       def build
         start_item = Item.new(grammar.augmented_production, 0)

@@ -1,0 +1,20 @@
+# Generated from lib/rusa/grammar/action_capture.rb with RBS::Inline
+
+module Rusa
+  module Grammar
+    # Captures Ruby block source so semantic actions can be emitted into generated parsers.
+    module ActionCapture
+      def self?.capture: (untyped action) -> untyped
+
+      def self?.extract_block: (untyped source) -> untyped
+
+      def self?.block_opener?: (untyped type, untyped text) -> untyped
+
+      def self?.structural_event: (untyped type, untyped text) -> untyped
+
+      def self?.closing_token_for: (untyped type, untyped text) -> untyped
+
+      def self?.offset_for: (untyped source, untyped position) -> untyped
+    end
+  end
+end

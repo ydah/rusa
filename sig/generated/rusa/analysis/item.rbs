@@ -1,0 +1,37 @@
+# Generated from lib/rusa/analysis/item.rb with RBS::Inline
+
+module Rusa
+  module Analysis
+    # Item represents a single LR(0) production with a dot position.
+    class Item
+      attr_reader production: Grammar::Production
+
+      attr_reader dot: Integer
+
+      # @rbs production: Grammar::Production
+      # @rbs dot: Integer
+      # @rbs return: void
+      def initialize: (Grammar::Production production, ?Integer dot) -> void
+
+      # : () -> Symbol?
+      def next_symbol: () -> Symbol?
+
+      # : () -> Item
+      def advance: () -> Item
+
+      # : () -> bool
+      def reduce?: () -> bool
+
+      # : (untyped) -> bool
+      def ==: (untyped) -> bool
+
+      alias eql? ==
+
+      # : () -> Integer
+      def hash: () -> Integer
+
+      # : () -> String
+      def to_s: () -> String
+    end
+  end
+end

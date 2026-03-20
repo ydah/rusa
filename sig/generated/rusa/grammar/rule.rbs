@@ -1,0 +1,42 @@
+# Generated from lib/rusa/grammar/rule.rb with RBS::Inline
+
+module Rusa
+  module Grammar
+    # Production rules connect one nonterminal with a sequence of symbols.
+    class Production
+      attr_accessor id: Integer?
+
+      attr_accessor lhs: Symbol
+
+      attr_accessor rhs: Array[Symbol]
+
+      attr_accessor action: untyped
+
+      attr_accessor context_precedence: Symbol?
+
+      attr_accessor action_source: String?
+
+      # @rbs lhs: Symbol | String
+      # @rbs rhs: Array[Symbol | String]
+      # @rbs action: untyped
+      # @rbs context_precedence: Symbol | String?
+      # @rbs action_source: String?
+      # @rbs return: void
+      def initialize: (Symbol | String lhs, Array[Symbol | String] rhs, ?untyped action, ?context_precedence: Symbol | String?, ?action_source: String?) -> void
+
+      # @rbs grammar: Grammar
+      # @rbs return: Symbol?
+      def precedence_token: (Grammar grammar) -> Symbol?
+
+      # @rbs grammar: Grammar
+      # @rbs return: Precedence?
+      def precedence: (Grammar grammar) -> Precedence?
+
+      # : () -> bool
+      def empty?: () -> bool
+
+      # : () -> String
+      def to_s: () -> String
+    end
+  end
+end

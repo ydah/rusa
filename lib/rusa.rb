@@ -19,9 +19,12 @@ require_relative "rusa/generator/code_generator"
 require_relative "rusa/cli"
 
 module Rusa
+  # @rbs &block: ?() -> untyped
+  # @rbs return: Grammar::Grammar
   def self.grammar(&block)
     dsl = Grammar::DSL.new
-    dsl.instance_eval(&block)
+    grammar_definition = block #: untyped
+    dsl.instance_eval(&grammar_definition)
     grammar = dsl.grammar
     grammar.augment!
     grammar.validate!

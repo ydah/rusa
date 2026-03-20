@@ -1,0 +1,7 @@
+# Generated from lib/rusa.rb with RBS::Inline
+
+module Rusa
+  # @rbs &block: ?() -> untyped
+  # @rbs return: Grammar::Grammar
+  def self.grammar: () ?{ () -> untyped } -> Grammar::Grammar
+end

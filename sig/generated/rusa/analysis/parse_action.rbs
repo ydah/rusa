@@ -1,0 +1,60 @@
+# Generated from lib/rusa/analysis/parse_action.rb with RBS::Inline
+
+module Rusa
+  module Analysis
+    # Parse actions populate ACTION tables.
+    class Shift
+      attr_reader state: Integer
+
+      # @rbs state: Integer
+      # @rbs return: void
+      def initialize: (Integer state) -> void
+
+      # : () -> Array[Integer | Symbol]
+      def to_a: () -> Array[Integer | Symbol]
+
+      # : (untyped) -> bool
+      def ==: (untyped) -> bool
+
+      alias eql? ==
+
+      # : () -> Integer
+      def hash: () -> Integer
+    end
+
+    class Reduce
+      attr_reader production_id: Integer?
+
+      # @rbs production_id: Integer?
+      # @rbs return: void
+      def initialize: (Integer? production_id) -> void
+
+      # : () -> Array[Integer | Symbol | nil]
+      def to_a: () -> Array[Integer | Symbol | nil]
+
+      # : (untyped) -> bool
+      def ==: (untyped) -> bool
+
+      alias eql? ==
+
+      # : () -> Integer
+      def hash: () -> Integer
+    end
+
+    class Accept
+      # : () -> void
+      def initialize: () -> void
+
+      # : () -> Array[Symbol]
+      def to_a: () -> Array[Symbol]
+
+      # : (untyped) -> bool
+      def ==: (untyped) -> bool
+
+      alias eql? ==
+
+      # : () -> Integer
+      def hash: () -> Integer
+    end
+  end
+end

@@ -1,0 +1,39 @@
+# Generated from lib/rusa/analysis/conflict_resolver.rb with RBS::Inline
+
+module Rusa
+  module Analysis
+    class ConflictReport < Struct[untyped]
+      attr_accessor state_id(): untyped
+
+      attr_accessor lookahead(): untyped
+
+      attr_accessor existing_action(): untyped
+
+      attr_accessor new_action(): untyped
+
+      attr_accessor resolved_action(): untyped
+
+      attr_accessor message(): untyped
+
+      def self.new: (?state_id: untyped, ?lookahead: untyped, ?existing_action: untyped, ?new_action: untyped, ?resolved_action: untyped, ?message: untyped) -> instance
+                  | ({ ?state_id: untyped, ?lookahead: untyped, ?existing_action: untyped, ?new_action: untyped, ?resolved_action: untyped, ?message: untyped }) -> instance
+    end
+
+    # ConflictResolver applies precedence and associativity rules to ACTION conflicts.
+    class ConflictResolver
+      def resolve: (untyped existing_action, untyped new_action, untyped lookahead, untyped grammar, state_id: untyped, productions_by_id: untyped) -> untyped
+
+      private
+
+      def resolve_shift_reduce: (untyped shift_action, untyped reduce_action, untyped lookahead, untyped grammar, untyped productions_by_id, untyped state_id) -> untyped
+
+      def compare_precedences: (untyped shift_action, untyped reduce_action, untyped shift_precedence, untyped reduce_precedence) -> untyped
+
+      def resolve_reduce_reduce: (untyped existing_action, untyped new_action, untyped lookahead, untyped state_id) -> untyped
+
+      def shift?: (untyped action) -> untyped
+
+      def reduce?: (untyped action) -> untyped
+    end
+  end
+end

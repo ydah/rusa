@@ -1,0 +1,78 @@
+# Generated from lib/rusa/grammar/dsl.rb with RBS::Inline
+
+module Rusa
+  module Grammar
+    # DSL evaluates the Ruby grammar definition and builds a Grammar object.
+    class DSL
+      attr_reader grammar: Grammar
+
+      # : () -> void
+      def initialize: () -> void
+
+      # @rbs name: Symbol | String
+      # @rbs pattern: String | Regexp
+      # @rbs return: TerminalSymbol
+      def token: (Symbol | String name, String | Regexp pattern) -> TerminalSymbol
+
+      # @rbs pattern: Regexp
+      # @rbs return: Regexp
+      def skip: (Regexp pattern) -> Regexp
+
+      # @rbs tokens: Array[Symbol | String]
+      # @rbs return: Array[Symbol | String]
+      def left: (*untyped tokens) -> Array[Symbol | String]
+
+      # @rbs tokens: Array[Symbol | String]
+      # @rbs return: Array[Symbol | String]
+      def right: (*untyped tokens) -> Array[Symbol | String]
+
+      # @rbs tokens: Array[Symbol | String]
+      # @rbs return: Array[Symbol | String]
+      def nonassoc: (*untyped tokens) -> Array[Symbol | String]
+
+      # @rbs symbol: Symbol | String
+      # @rbs return: NonterminalSymbol
+      def start: (Symbol | String symbol) -> NonterminalSymbol
+
+      # @rbs name: Symbol | String
+      # @rbs &block: ?() -> untyped
+      # @rbs return: void
+      def rule: (Symbol | String name) ?{ () -> untyped } -> void
+
+      # @rbs symbols: Array[Symbol | String]
+      # @rbs &action: ?(*untyped) -> untyped
+      # @rbs return: AltBuilder
+      def alt: (*untyped symbols) ?{ (*untyped) -> untyped } -> AltBuilder
+
+      private
+
+      # @rbs associativity: Symbol
+      # @rbs tokens: Array[Symbol | String]
+      # @rbs return: Array[Symbol | String]
+      def register_precedence: (Symbol associativity, Array[Symbol | String] tokens) -> Array[Symbol | String]
+
+      # @rbs pattern: String | Regexp
+      # @rbs return: Regexp
+      def normalize_token_pattern: (String | Regexp pattern) -> Regexp
+
+      # @rbs pattern: Regexp
+      # @rbs return: Regexp
+      def anchor_regexp: (Regexp pattern) -> Regexp
+    end
+
+    # AltBuilder allows precedence and source overrides to be chained from alt.
+    class AltBuilder
+      # @rbs production: Production
+      # @rbs return: void
+      def initialize: (Production production) -> void
+
+      # @rbs token: Symbol | String
+      # @rbs return: self
+      def prec: (Symbol | String token) -> self
+
+      # @rbs source: String
+      # @rbs return: self
+      def action: (String source) -> self
+    end
+  end
+end

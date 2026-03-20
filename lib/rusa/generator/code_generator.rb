@@ -222,7 +222,8 @@ module Rusa
       def plain_object(object)
         case object
         when Hash
-          object.each_with_object({}) do |(key, value), memo|
+          plain_hash = {} #: Hash[untyped, untyped]
+          object.each_with_object(plain_hash) do |(key, value), memo|
             memo[key] = plain_object(value)
           end
         when Array

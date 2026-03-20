@@ -5,6 +5,8 @@ require "optparse"
 module Rusa
   # CLI wires grammar loading, table generation, and code output.
   class CLI
+    # @rbs argv: Array[String]
+    # @rbs return: Integer
     def run(argv)
       command = argv.shift
 
@@ -23,6 +25,8 @@ module Rusa
 
     private
 
+    # @rbs argv: Array[String]
+    # @rbs return: Integer
     def generate(argv)
       options = { compact: false, line_tracking: true, verbose: false }
       parser = OptionParser.new do |opts|
@@ -36,20 +40,24 @@ module Rusa
 
       grammar_file = argv.first or raise ArgumentError, "grammar file is required"
       grammar, table = build(grammar_file)
+      class_name = options[:class_name]
       generator = Generator::CodeGenerator.new(
         grammar,
         table,
-        class_name: options[:class_name] || default_class_name(grammar_file),
+        class_name: class_name.is_a?(String) ? class_name : default_class_name(grammar_file),
         compact: options[:compact],
         line_tracking: options[:line_tracking]
       )
-      output_path = options[:output] || default_output_path(grammar_file)
+      output = options[:output]
+      output_path = output.is_a?(String) ? output : default_output_path(grammar_file)
       File.write(output_path, generator.generate)
       puts "generated #{output_path}"
       puts table.report if options[:verbose]
       0
     end
 
+    # @rbs argv: Array[String]
+    # @rbs return: Integer
     def report(argv)
       grammar_file = argv.first or raise ArgumentError, "grammar file is required"
       grammar, table = build(grammar_file)
@@ -73,6 +81,8 @@ module Rusa
       0
     end
 
+    # @rbs argv: Array[String]
+    # @rbs return: Integer
     def check(argv)
       grammar_file = argv.first or raise ArgumentError, "grammar file is required"
       grammar, table = build(grammar_file)
@@ -82,12 +92,16 @@ module Rusa
       0
     end
 
+    # @rbs grammar_file: String
+    # @rbs return: [Grammar::Grammar, Analysis::LALRTable]
     def build(grammar_file)
       grammar = load_grammar(grammar_file)
       table = Analysis::LALRTable.new(grammar)
       [grammar, table]
     end
 
+    # @rbs path: String
+    # @rbs return: Grammar::Grammar
     def load_grammar(path)
       source = File.read(path)
       result = TOPLEVEL_BINDING.eval(source, path)
@@ -96,16 +110,21 @@ module Rusa
       raise ArgumentError, "#{path} did not evaluate to a Rusa grammar"
     end
 
+    # @rbs grammar_file: String
+    # @rbs return: String
     def default_output_path(grammar_file)
       base = File.basename(grammar_file, File.extname(grammar_file))
       "#{base}_parser.rb"
     end
 
+    # @rbs grammar_file: String
+    # @rbs return: String
     def default_class_name(grammar_file)
       base = File.basename(grammar_file, File.extname(grammar_file))
       base.split(/[^a-zA-Z0-9]+/).reject(&:empty?).map(&:capitalize).join + "Parser"
     end
 
+    #: () -> String
     def usage
       <<~TEXT
         Usage:

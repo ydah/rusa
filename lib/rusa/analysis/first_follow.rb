@@ -8,17 +8,22 @@ module Rusa
     class FirstFollow
       EMPTY = :$empty
 
-      attr_reader :first_sets, :follow_sets
+      attr_reader :first_sets #: Hash[Symbol, Set[Symbol]]
+      attr_reader :follow_sets #: Hash[Symbol, Set[Symbol]]
 
+      # @rbs grammar: Grammar::Grammar
+      # @rbs return: void
       def initialize(grammar)
         @grammar = grammar
-        @first_sets = {}
-        @follow_sets = {}
+        @first_sets = {} #: Hash[Symbol, Set[Symbol]]
+        @follow_sets = {} #: Hash[Symbol, Set[Symbol]]
         initialize_sets
         compute_first_sets
         compute_follow_sets
       end
 
+      # @rbs symbols: Array[Symbol]
+      # @rbs return: Set[Symbol]
       def first_of_sequence(symbols)
         return Set[EMPTY] if symbols.empty?
 
@@ -36,7 +41,7 @@ module Rusa
 
       private
 
-      attr_reader :grammar
+      attr_reader :grammar #: Grammar::Grammar
 
       def initialize_sets
         grammar.terminals.each_key do |name|
@@ -70,7 +75,8 @@ module Rusa
       end
 
       def compute_follow_sets
-        follow_sets[grammar.start_symbol].add(Grammar::Grammar::END_OF_INPUT)
+        start_symbol = grammar.start_symbol or raise NoStartSymbolError, "start symbol is not set"
+        follow_sets[start_symbol].add(Grammar::Grammar::END_OF_INPUT)
 
         loop do
           changed = false

@@ -27,10 +27,11 @@ module Rusa
         end
         return nil unless opener_index
 
-        stack = []
+        stack = [] #: Array[[Symbol, String]]
         start_offset = nil
+        block_tokens = tokens[opener_index..] || [] #: Array[[[Integer, Integer], Symbol, String, Ripper::Lexer::State]]
 
-        tokens[opener_index..].each do |token|
+        block_tokens.each do |token|
           position, type, text, = token
           offset = offset_for(source, position)
           start_offset ||= offset
@@ -78,7 +79,7 @@ module Rusa
 
       def offset_for(source, position)
         line_number, column = position
-        line_offsets = @line_offsets_cache ||= {}
+        line_offsets = (@line_offsets_cache ||= {}) #: Hash[Integer, Array[Integer]]
         line_offsets[source.object_id] ||= begin
           offsets = [0]
           source.each_line.reduce(0) do |acc, line|

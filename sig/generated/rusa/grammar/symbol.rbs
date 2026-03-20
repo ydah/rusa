@@ -1,0 +1,54 @@
+# Generated from lib/rusa/grammar/symbol.rb with RBS::Inline
+
+module Rusa
+  module Grammar
+    # Terminal symbols are matched by the generated tokenizer.
+    class TerminalSymbol
+      attr_reader name: Symbol
+
+      attr_reader pattern: Regexp
+
+      # @rbs name: Symbol | String
+      # @rbs pattern: String | Regexp
+      # @rbs return: void
+      def initialize: (Symbol | String name, String | Regexp pattern) -> void
+
+      # : () -> bool
+      def terminal?: () -> bool
+
+      # : () -> bool
+      def nonterminal?: () -> bool
+
+      # : (untyped) -> bool
+      def ==: (untyped) -> bool
+
+      alias eql? ==
+
+      # : () -> Integer
+      def hash: () -> Integer
+    end
+
+    # Nonterminal symbols are expanded by grammar productions.
+    class NonterminalSymbol
+      attr_reader name: Symbol
+
+      # @rbs name: Symbol | String
+      # @rbs return: void
+      def initialize: (Symbol | String name) -> void
+
+      # : () -> bool
+      def terminal?: () -> bool
+
+      # : () -> bool
+      def nonterminal?: () -> bool
+
+      # : (untyped) -> bool
+      def ==: (untyped) -> bool
+
+      alias eql? ==
+
+      # : () -> Integer
+      def hash: () -> Integer
+    end
+  end
+end

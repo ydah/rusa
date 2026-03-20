@@ -1,0 +1,24 @@
+# Generated from lib/rusa/analysis/automaton.rb with RBS::Inline
+
+module Rusa
+  module Analysis
+    # Automaton builds the canonical LR(0) state graph.
+    class Automaton
+      attr_reader states: Array[ItemSet]
+
+      attr_reader transitions: Hash[Integer, Hash[Symbol, Integer]]
+
+      # @rbs grammar: Grammar::Grammar
+      # @rbs return: void
+      def initialize: (Grammar::Grammar grammar) -> void
+
+      private
+
+      attr_reader grammar: Grammar::Grammar
+
+      def build: () -> untyped
+
+      def kernel_key: (untyped items) -> untyped
+    end
+  end
+end

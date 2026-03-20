@@ -1,0 +1,118 @@
+# Generated from lib/rusa/analysis/lalr_table.rb with RBS::Inline
+
+module Rusa
+  module Analysis
+    # LALRTable merges canonical LR(1) states with the same LR(0) core.
+    class LALRTable
+      class LR1Item
+        attr_reader production: Grammar::Production
+
+        attr_reader dot: Integer
+
+        attr_reader lookahead: Symbol
+
+        # @rbs production: Grammar::Production
+        # @rbs dot: Integer
+        # @rbs lookahead: Symbol
+        # @rbs return: void
+        def initialize: (Grammar::Production production, Integer dot, Symbol lookahead) -> void
+
+        # : () -> Symbol?
+        def next_symbol: () -> Symbol?
+
+        # : () -> LR1Item
+        def advance: () -> LR1Item
+
+        # : () -> bool
+        def reduce?: () -> bool
+
+        # : () -> [Integer?, Integer]
+        def core: () -> [ Integer?, Integer ]
+
+        # : (untyped) -> bool
+        def ==: (untyped) -> bool
+
+        alias eql? ==
+
+        # : () -> Integer
+        def hash: () -> Integer
+      end
+
+      class MergedItem
+        attr_reader production: Grammar::Production
+
+        attr_reader dot: Integer
+
+        attr_reader lookaheads: Set[Symbol]
+
+        # @rbs production: Grammar::Production
+        # @rbs dot: Integer
+        # @rbs lookaheads: Set[Symbol]
+        # @rbs return: void
+        def initialize: (Grammar::Production production, Integer dot, Set[Symbol] lookaheads) -> void
+
+        # : () -> Symbol?
+        def next_symbol: () -> Symbol?
+
+        # : () -> bool
+        def reduce?: () -> bool
+
+        # : () -> [Integer?, Integer]
+        def core: () -> [ Integer?, Integer ]
+      end
+
+      class MergedState
+        attr_reader id: Integer
+
+        attr_reader items: Array[MergedItem]
+
+        # @rbs id: Integer
+        # @rbs items: Array[MergedItem]
+        # @rbs return: void
+        def initialize: (Integer id, Array[MergedItem] items) -> void
+      end
+
+      attr_reader action_table: Hash[Integer, Hash[Symbol, Shift | Reduce | Accept]]
+
+      attr_reader goto_table: Hash[Integer, Hash[Symbol, Integer]]
+
+      attr_reader conflicts: Array[ConflictReport]
+
+      attr_reader states: Array[MergedState]
+
+      attr_reader transitions: Hash[Integer, Hash[Symbol, Integer]]
+
+      # @rbs grammar: Grammar::Grammar
+      # @rbs first_follow: FirstFollow
+      # @rbs return: void
+      def initialize: (Grammar::Grammar grammar, ?first_follow: FirstFollow) -> void
+
+      # : () -> String
+      def report: () -> String
+
+      private
+
+      attr_reader grammar: Grammar::Grammar
+
+      attr_reader first_follow: FirstFollow
+
+      attr_reader resolver: ConflictResolver
+
+      def build_tables: () -> untyped
+
+      def build_canonical_automaton: () -> untyped
+
+      def lr1_closure: (untyped items) -> untyped
+
+      def lr1_state_key: (untyped items) -> untyped
+
+      def merge_states: (untyped canonical_states, untyped canonical_transitions) -> untyped
+
+      def lr0_core_key: (untyped items) -> untyped
+
+      def populate_tables: () -> untyped
+
+      def add_action: (untyped state_id, untyped lookahead, untyped action, untyped productions_by_id) -> untyped
+    end
+  end
+end

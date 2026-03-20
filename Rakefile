@@ -10,4 +10,17 @@ Rake::TestTask.new(:test) do |task|
   task.warning = true
 end
 
+desc "Generate RBS files from inline annotations"
+task :"sig:generate" do
+  sh "rbs-inline", "--opt-out", "--output", "sig/generated", "lib"
+end
+
+begin
+  require "steep/rake_task"
+
+  Steep::RakeTask.new(:steep)
+rescue LoadError
+  nil
+end
+
 task default: :test

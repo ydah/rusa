@@ -7,20 +7,29 @@ module Rusa
       AUGMENTED_START = :"$start"
       END_OF_INPUT = :"$end"
 
-      attr_accessor :start_symbol
-      attr_reader :terminals, :nonterminals, :productions, :precedences, :skip_patterns, :warnings
+      attr_accessor :start_symbol #: Symbol?
+      attr_reader :terminals #: Hash[Symbol, TerminalSymbol]
+      attr_reader :nonterminals #: Hash[Symbol, NonterminalSymbol]
+      attr_reader :productions #: Array[Production]
+      attr_reader :precedences #: Hash[Symbol, Precedence]
+      attr_reader :skip_patterns #: Array[Regexp]
+      attr_reader :warnings #: Array[String]
 
+      #: () -> void
       def initialize
-        @terminals = {}
-        @nonterminals = {}
-        @productions = []
-        @precedences = {}
-        @skip_patterns = []
-        @warnings = []
+        @terminals = {} #: Hash[Symbol, TerminalSymbol]
+        @nonterminals = {} #: Hash[Symbol, NonterminalSymbol]
+        @productions = [] #: Array[Production]
+        @precedences = {} #: Hash[Symbol, Precedence]
+        @skip_patterns = [] #: Array[Regexp]
+        @warnings = [] #: Array[String]
         @start_symbol = nil
         @augmented = false
       end
 
+      # @rbs name: Symbol | String
+      # @rbs pattern: String | Regexp
+      # @rbs return: TerminalSymbol
       def add_terminal(name, pattern)
         name = name.to_sym
         raise DuplicateTokenError, "terminal #{name} is already defined" if terminals.key?(name)
@@ -29,6 +38,8 @@ module Rusa
         terminals[name] = TerminalSymbol.new(name, pattern)
       end
 
+      # @rbs name: Symbol | String
+      # @rbs return: NonterminalSymbol
       def add_nonterminal(name)
         name = name.to_sym
         raise DuplicateRuleError, "#{name} is already defined as a terminal" if terminals.key?(name)
@@ -36,28 +47,44 @@ module Rusa
         nonterminals[name] ||= NonterminalSymbol.new(name)
       end
 
+      # @rbs production: Production
+      # @rbs return: Production
       def add_production(production)
         add_nonterminal(production.lhs)
         production.id = productions.length
         productions << production
+        production
       end
 
+      # @rbs pattern: Regexp
+      # @rbs return: Regexp
       def add_skip_pattern(pattern)
         skip_patterns << pattern
+        pattern
       end
 
+      # @rbs token: Symbol | String
+      # @rbs level: Integer
+      # @rbs associativity: Symbol
+      # @rbs return: Precedence
       def set_precedence(token, level, associativity)
-        precedences[token.to_sym] = Precedence.new(level, associativity)
+        precedence = Precedence.new(level, associativity)
+        precedences[token.to_sym] = precedence
       end
 
+      # @rbs token: Symbol | String
+      # @rbs return: Precedence?
       def precedence_for(token)
         precedences[token.to_sym]
       end
 
+      # @rbs nonterminal: Symbol | String
+      # @rbs return: Array[Production]
       def productions_for(nonterminal)
         productions.select { |production| production.lhs == nonterminal.to_sym }
       end
 
+      #: () -> self
       def augment!
         return self if @augmented
         raise NoStartSymbolError, "start symbol is not set" unless start_symbol
@@ -73,6 +100,7 @@ module Rusa
         self
       end
 
+      #: () -> self
       def validate!
         raise NoStartSymbolError, "start symbol is not set" unless start_symbol
 
@@ -90,38 +118,49 @@ module Rusa
         self
       end
 
+      #: () -> Symbol
       def augmented_start
         AUGMENTED_START
       end
 
+      #: () -> Production
       def augmented_production
-        productions.find { |production| production.lhs == AUGMENTED_START }
+        productions.find { |production| production.lhs == AUGMENTED_START } or
+          raise InvalidGrammarError, "grammar is not augmented"
       end
 
+      #: () -> Hash[Symbol, TerminalSymbol | NonterminalSymbol]
       def symbols
         terminals.merge(nonterminals)
       end
 
+      # @rbs name: Symbol | String
+      # @rbs return: bool
       def terminal?(name)
         terminals.key?(name.to_sym)
       end
 
+      # @rbs name: Symbol | String
+      # @rbs return: bool
       def nonterminal?(name)
         nonterminals.key?(name.to_sym)
       end
 
+      #: () -> String
       def dump
         productions.map { |production| "[#{production.id}] #{production}" }.join("\n")
       end
 
       private
 
+      #: () -> Array[Production]
       def reindex_productions!
         productions.each_with_index do |production, index|
           production.id = index
         end
       end
 
+      #: () -> Array[Symbol]
       def unreachable_nonterminals
         return [] unless start_symbol
 

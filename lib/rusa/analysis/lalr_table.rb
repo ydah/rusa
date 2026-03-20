@@ -6,56 +6,132 @@ module Rusa
   module Analysis
     # LALRTable merges canonical LR(1) states with the same LR(0) core.
     class LALRTable
-      LR1Item = Struct.new(:production, :dot, :lookahead) do
+      class LR1Item
+        attr_reader :production #: Grammar::Production
+        attr_reader :dot #: Integer
+        attr_reader :lookahead #: Symbol
+
+        # @rbs production: Grammar::Production
+        # @rbs dot: Integer
+        # @rbs lookahead: Symbol
+        # @rbs return: void
+        def initialize(production, dot, lookahead)
+          @production = production
+          @dot = dot
+          @lookahead = lookahead
+          freeze
+        end
+
+        #: () -> Symbol?
         def next_symbol
           production.rhs[dot]
         end
 
+        #: () -> LR1Item
         def advance
           self.class.new(production, dot + 1, lookahead)
         end
 
+        #: () -> bool
         def reduce?
           dot >= production.rhs.length
         end
 
+        #: () -> [Integer?, Integer]
         def core
           [production.id, dot]
         end
+
+        #: (untyped) -> bool
+        def ==(other)
+          other.is_a?(self.class) &&
+            other.production.id == production.id &&
+            other.dot == dot &&
+            other.lookahead == lookahead
+        end
+        alias eql? ==
+
+        #: () -> Integer
+        def hash
+          [production.id, dot, lookahead].hash
+        end
       end
 
-      MergedItem = Struct.new(:production, :dot, :lookaheads) do
+      class MergedItem
+        attr_reader :production #: Grammar::Production
+        attr_reader :dot #: Integer
+        attr_reader :lookaheads #: Set[Symbol]
+
+        # @rbs production: Grammar::Production
+        # @rbs dot: Integer
+        # @rbs lookaheads: Set[Symbol]
+        # @rbs return: void
+        def initialize(production, dot, lookaheads)
+          @production = production
+          @dot = dot
+          @lookaheads = lookaheads
+        end
+
+        #: () -> Symbol?
         def next_symbol
           production.rhs[dot]
         end
 
+        #: () -> bool
         def reduce?
           dot >= production.rhs.length
         end
 
+        #: () -> [Integer?, Integer]
         def core
           [production.id, dot]
         end
       end
 
-      MergedState = Struct.new(:id, :items)
+      class MergedState
+        attr_reader :id #: Integer
+        attr_reader :items #: Array[MergedItem]
 
-      attr_reader :action_table, :goto_table, :conflicts, :states, :transitions
+        # @rbs id: Integer
+        # @rbs items: Array[MergedItem]
+        # @rbs return: void
+        def initialize(id, items)
+          @id = id
+          @items = items.freeze
+          freeze
+        end
+      end
 
+      attr_reader :action_table #: Hash[Integer, Hash[Symbol, Shift | Reduce | Accept]]
+      attr_reader :goto_table #: Hash[Integer, Hash[Symbol, Integer]]
+      attr_reader :conflicts #: Array[ConflictReport]
+      attr_reader :states #: Array[MergedState]
+      attr_reader :transitions #: Hash[Integer, Hash[Symbol, Integer]]
+
+      # @rbs grammar: Grammar::Grammar
+      # @rbs first_follow: FirstFollow
+      # @rbs return: void
       def initialize(grammar, first_follow: FirstFollow.new(grammar))
         @grammar = grammar
         @first_follow = first_follow
         @resolver = ConflictResolver.new
-        @action_table = Hash.new { |hash, key| hash[key] = {} }
-        @goto_table = Hash.new { |hash, key| hash[key] = {} }
+        @action_table = Hash.new do |hash, key|
+          hash[key] = {} #: Hash[Symbol, Shift | Reduce | Accept]
+        end
+        @goto_table = Hash.new do |hash, key|
+          hash[key] = {} #: Hash[Symbol, Integer]
+        end
         @conflicts = []
         @states = []
-        @transitions = Hash.new { |hash, key| hash[key] = {} }
+        @transitions = Hash.new do |hash, key|
+          hash[key] = {} #: Hash[Symbol, Integer]
+        end
         build_tables
       end
 
+      #: () -> String
       def report
-        lines = []
+        lines = [] #: Array[String]
         lines << "states: #{states.length}"
         conflicts.each do |conflict|
           lines << "state #{conflict.state_id}, lookahead #{conflict.lookahead}: #{conflict.message}"
@@ -65,7 +141,9 @@ module Rusa
 
       private
 
-      attr_reader :grammar, :first_follow, :resolver
+      attr_reader :grammar #: Grammar::Grammar
+      attr_reader :first_follow #: FirstFollow
+      attr_reader :resolver #: ConflictResolver
 
       def build_tables
         canonical_states, canonical_transitions = build_canonical_automaton
@@ -77,8 +155,10 @@ module Rusa
         start_item = LR1Item.new(grammar.augmented_production, 0, Grammar::Grammar::END_OF_INPUT)
         state0 = lr1_closure(Set[start_item])
 
-        states = [state0]
-        transitions = Hash.new { |hash, key| hash[key] = {} }
+        states = [state0] #: Array[Set[LR1Item]]
+        transitions = Hash.new do |hash, key|
+          hash[key] = {} #: Hash[Symbol, Integer]
+        end #: Hash[Integer, Hash[Symbol, Integer]]
         known = { lr1_state_key(state0) => 0 }
         worklist = [0]
 
@@ -142,15 +222,17 @@ module Rusa
       end
 
       def merge_states(canonical_states, canonical_transitions)
-        merged_ids = {}
-        grouped_states = Hash.new { |hash, key| hash[key] = [] }
+        merged_ids = {} #: Hash[Integer, Integer]
+        grouped_states = Hash.new do |hash, key|
+          hash[key] = [] #: Array[Integer]
+        end #: Hash[Array[[Integer?, Integer]], Array[Integer]]
 
         canonical_states.each_with_index do |items, index|
           grouped_states[lr0_core_key(items)] << index
         end
 
         grouped_states.each_with_index do |(_, canonical_indexes), merged_id|
-          merged_items = {}
+          merged_items = {} #: Hash[[Integer?, Integer], MergedItem]
 
           canonical_indexes.each do |canonical_id|
             merged_ids[canonical_id] = merged_id
@@ -178,8 +260,9 @@ module Rusa
       end
 
       def populate_tables
-        productions_by_id = grammar.productions.each_with_object({}) do |production, index|
-          index[production.id] = production
+        productions_by_id = {} #: Hash[Integer?, Grammar::Production]
+        grammar.productions.each do |production|
+          productions_by_id[production.id] = production
         end
 
         states.each do |state|

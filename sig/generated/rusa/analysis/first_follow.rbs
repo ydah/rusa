@@ -1,0 +1,32 @@
+# Generated from lib/rusa/analysis/first_follow.rb with RBS::Inline
+
+module Rusa
+  module Analysis
+    # FIRST/FOLLOW sets drive lookahead computation for parser construction.
+    class FirstFollow
+      EMPTY: ::Symbol
+
+      attr_reader first_sets: Hash[Symbol, Set[Symbol]]
+
+      attr_reader follow_sets: Hash[Symbol, Set[Symbol]]
+
+      # @rbs grammar: Grammar::Grammar
+      # @rbs return: void
+      def initialize: (Grammar::Grammar grammar) -> void
+
+      # @rbs symbols: Array[Symbol]
+      # @rbs return: Set[Symbol]
+      def first_of_sequence: (Array[Symbol] symbols) -> Set[Symbol]
+
+      private
+
+      attr_reader grammar: Grammar::Grammar
+
+      def initialize_sets: () -> untyped
+
+      def compute_first_sets: () -> untyped
+
+      def compute_follow_sets: () -> untyped
+    end
+  end
+end
