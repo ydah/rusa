@@ -17,8 +17,6 @@ module Rusa
 
         block_source = extract_block(source)
         block_source ? "lambda #{block_source}" : nil
-      rescue StandardError
-        nil
       end
 
       def extract_block(source)

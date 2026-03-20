@@ -45,4 +45,33 @@ class DslTest < Minitest::Test
     assert_equal "\\A(?:[a-z_]\\w*)", grammar.terminals[:IDENT].pattern.source
     assert_equal "\\A(?:\\s+)", grammar.skip_patterns.first.source
   end
+
+  def test_action_capture_returns_nil_for_non_file_backed_proc
+    captured = Rusa::Grammar::ActionCapture.capture(eval("proc { |value| value }"))
+
+    assert_nil captured
+  end
+
+  def test_action_capture_does_not_swallow_unexpected_internal_errors
+    action = proc { |value| value }
+    action_capture = Rusa::Grammar::ActionCapture
+    singleton_class = action_capture.singleton_class
+    singleton_class.alias_method(:__extract_block_before_test__, :extract_block)
+    singleton_class.send(:remove_method, :extract_block)
+    singleton_class.define_method(:extract_block) { |_source| raise "boom" }
+
+    error = assert_raises(RuntimeError) do
+      action_capture.capture(action)
+    end
+
+    assert_equal "boom", error.message
+  ensure
+    if singleton_class.method_defined?(:extract_block)
+      singleton_class.send(:remove_method, :extract_block)
+    end
+    if singleton_class.method_defined?(:__extract_block_before_test__)
+      singleton_class.alias_method(:extract_block, :__extract_block_before_test__)
+      singleton_class.send(:remove_method, :__extract_block_before_test__)
+    end
+  end
 end
