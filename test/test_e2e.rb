@@ -7,7 +7,14 @@ class E2ETest < Minitest::Test
   def test_cli_generates_calc_parser_and_parses_examples
     Dir.mktmpdir do |dir|
       output_path = File.join(dir, "calc_parser.rb")
-      status = Rusa::CLI.new.run(["generate", "examples/calc.rb", "-o", output_path, "--class", "ExampleCalcParser"])
+      status, = run_cli(
+        "generate",
+        "examples/calc.rb",
+        "-o",
+        output_path,
+        "--class",
+        "ExampleCalcParser"
+      )
 
       assert_equal 0, status
       parser = load_generated_parser("ExampleCalcParser", output_path)
@@ -22,7 +29,14 @@ class E2ETest < Minitest::Test
   def test_generated_parser_reports_parse_and_lex_errors
     Dir.mktmpdir do |dir|
       output_path = File.join(dir, "calc_parser.rb")
-      Rusa::CLI.new.run(["generate", "examples/calc.rb", "-o", output_path, "--class", "ErrorCalcParser"])
+      run_cli(
+        "generate",
+        "examples/calc.rb",
+        "-o",
+        output_path,
+        "--class",
+        "ErrorCalcParser"
+      )
       parser = load_generated_parser("ErrorCalcParser", output_path)
 
       parse_error = assert_raises(ErrorCalcParser::ParseError) { parser.parse("1 + + 2") }
@@ -57,7 +71,14 @@ class E2ETest < Minitest::Test
         end
       RUBY
 
-      Rusa::CLI.new.run(["generate", grammar_path, "-o", parser_path, "--class", "OptionalParser"])
+      run_cli(
+        "generate",
+        grammar_path,
+        "-o",
+        parser_path,
+        "--class",
+        "OptionalParser"
+      )
       parser = load_generated_parser("OptionalParser", parser_path)
 
       assert_equal ["a", "b"], parser.parse("a b")
@@ -86,8 +107,9 @@ class E2ETest < Minitest::Test
         end
       RUBY
 
-      stdout, = capture_io { assert_equal 0, Rusa::CLI.new.run(["report", grammar_path]) }
+      status, stdout = run_cli("report", grammar_path)
 
+      assert_equal 0, status
       assert_includes stdout, "Conflict report:"
       assert_includes stdout, "default shift"
     end
@@ -99,5 +121,14 @@ class E2ETest < Minitest::Test
     Object.send(:remove_const, class_name.to_sym) if Object.const_defined?(class_name, false)
     Object.class_eval(File.read(path), path)
     Object.const_get(class_name).new
+  end
+
+  def run_cli(*argv)
+    status = nil
+    stdout, stderr = capture_io do
+      status = Rusa::CLI.new.run(argv)
+    end
+
+    [status, stdout, stderr]
   end
 end
