@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | rusa</title>
+  <meta name="description" content="Define your grammar in Ruby and produce a standalone LALR(1) parser.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">rusa</a>
+    <a href="https://github.com/ydah/rusa">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#quick-start">Quick Start</a>
+<a href="#dsl-reference">DSL Reference</a>
+<a class="sub" href="#dsl-reference-1">Tokens and Skips</a>
+<a class="sub" href="#dsl-reference-2">Precedence</a>
+<a class="sub" href="#dsl-reference-3">Rules</a>
+<a class="sub" href="#dsl-reference-4">Semantic Actions</a>
+<a href="#cli">CLI</a>
+<a href="#examples">Examples</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/rusa#readme">rusa README on main</a>. Check the <a href="https://rubygems.org/gems/rusa">published version</a> for release availability.</p>
+<h2 id="quick-start">Quick Start</h2>
+<p>Define a grammar:</p>
+<pre><code class="language-ruby">Rusa.grammar do
+  token :NUMBER, /\d+/
+  token :PLUS, &quot;+&quot;
+  token :STAR, &quot;*&quot;
+  skip /\s+/
+
+  left :PLUS
+  left :STAR
+
+  start :expr
+
+  rule :expr do
+    alt(:expr, :PLUS, :expr) { |left, _, right| [:add, left, right] }
+    alt(:expr, :STAR, :expr) { |left, _, right| [:mul, left, right] }
+    alt(:NUMBER) { |number| number.to_i }
+  end
+end
+</code></pre>
+<p>Generate a parser:</p>
+<pre><code class="language-bash">exe/rusa generate examples/calc.rb -o calc_parser.rb --class CalcParser
+</code></pre>
+<p>Use the generated parser:</p>
+<pre><code class="language-ruby">require_relative &quot;calc_parser&quot;
+
+parser = CalcParser.new
+parser.parse(&quot;1 + 2 * 3&quot;)
+# =&gt; [:add, 1, [:mul, 2, 3]]
+</code></pre>
+<h2 id="dsl-reference">DSL Reference</h2>
+<h3 id="dsl-reference-1">Tokens and Skips</h3>
+<pre><code class="language-ruby">token :NUMBER, /\d+/
+token :PLUS, &quot;+&quot;
+skip /\s+/
+</code></pre>
+<ul>
+<li><code>token(name, pattern)</code> accepts a literal string or regular expression.</li>
+<li>String literals are escaped and anchored automatically.</li>
+<li>Identifier-like keywords such as <code>&quot;if&quot;</code> are emitted with a trailing word boundary.</li>
+</ul>
+<h3 id="dsl-reference-2">Precedence</h3>
+<pre><code class="language-ruby">left :PLUS, :MINUS
+left :STAR, :SLASH
+right :UMINUS
+nonassoc :EQ, :NEQ
+</code></pre>
+<p>Each call creates one precedence level. Later calls bind tighter.</p>
+<h3 id="dsl-reference-3">Rules</h3>
+<pre><code class="language-ruby">start :expr
+
+rule :expr do
+  alt(:expr, :PLUS, :expr) { |left, _, right| [:add, left, right] }
+  alt(:NUMBER) { |number| number.to_i }
+end
+</code></pre>
+<p>Empty productions are written as <code>alt</code>.</p>
+<h3 id="dsl-reference-4">Semantic Actions</h3>
+<p>File-backed grammar blocks are embedded into generated code automatically:</p>
+<pre><code class="language-ruby">alt(:NUMBER) { |number| number.to_i }
+</code></pre>
+<p>For REPL or eval-driven grammars, use string actions:</p>
+<pre><code class="language-ruby">alt(:NUMBER).action(&quot;_1.to_i&quot;)
+alt(:expr, :PLUS, :expr).action(&quot;[:add, _1, _3]&quot;)
+</code></pre>
+<p>Context precedence is available with <code>prec</code>:</p>
+<pre><code class="language-ruby">alt(:MINUS, :expr).prec(:UMINUS).action(&quot;[:neg, _2]&quot;)
+</code></pre>
+<h2 id="cli">CLI</h2>
+<p>Generate a parser:</p>
+<pre><code class="language-bash">exe/rusa generate GRAMMAR.rb [-o OUTPUT.rb] [--class NAME] [--compact] [--verbose] [--no-line-tracking]
+</code></pre>
+<p>Inspect conflicts and warnings:</p>
+<pre><code class="language-bash">exe/rusa report GRAMMAR.rb
+</code></pre>
+<p>Validate a grammar:</p>
+<pre><code class="language-bash">exe/rusa check GRAMMAR.rb
+</code></pre>
+<h2 id="examples">Examples</h2>
+<ul>
+<li><code>examples/calc.rb</code>: arithmetic expressions with precedence</li>
+<li><code>examples/json.rb</code>: JSON parser returning Ruby objects</li>
+<li><code>examples/mini_lang.rb</code>: small statement language with <code>if</code>, <code>while</code>, and assignment</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rusa">RubyGems</a>
+  <a href="https://github.com/ydah/rusa#readme">README</a>
+  <a href="https://github.com/ydah/rusa/issues">Issues</a>
+</footer>
+</body>
+</html>

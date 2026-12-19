@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate a parser from a Ruby DSL | rusa</title>
+  <meta name="description" content="Define your grammar in Ruby and produce a standalone LALR(1) parser.">
+  <link rel="icon" href="./gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="./"><img src="./gem.svg" width="36" height="36" alt="">rusa</a>
+    <a href="./reference/">Reference Guide</a><a href="https://github.com/ydah/rusa">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Generate a parser from a Ruby DSL</h1>
+    <p>Define your grammar in Ruby and produce a standalone LALR(1) parser.</p>
+    <div class="actions">
+      <a class="primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+      <a href="./reference/">Reference Guide</a>
+    </div>
+  </div>
+  <div class="start" id="start">
+    <section>
+      <h2>Quick start</h2>
+      <p>Install from RubyGems with Ruby ≥ 3.1.0.</p>
+      <pre><code>gem install rusa</code></pre>
+      <a href="https://github.com/ydah/rusa#installation">Installation on GitHub</a>
+      <a href="https://rubygems.org/gems/rusa">Releases on RubyGems</a>
+    </section>
+    <section class="example">
+      <h2>Example <small>Ruby</small></h2>
+      <pre tabindex="0"><code>Rusa.grammar do
+  token :NUMBER, /\d+/
+  token :PLUS, "+"
+  token :STAR, "*"
+  skip /\s+/
+
+  left :PLUS
+  left :STAR
+
+  start :expr
+
+  rule :expr do
+    alt(:expr, :PLUS, :expr) { |left, _, right| [:add, left, right] }
+    alt(:expr, :STAR, :expr) { |left, _, right| [:mul, left, right] }
+    alt(:NUMBER) { |number| number.to_i }
+  end
+end</code></pre>
+      <a href="https://github.com/ydah/rusa#quick-start">View example on main <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rusa">RubyGems</a>
+  <a href="https://github.com/ydah/rusa#readme">README</a>
+  <a href="https://github.com/ydah/rusa/issues">Issues</a>
+</footer>
+</body>
+</html>
