@@ -1,8 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>rusa</title>
-  <path fill="#a64921" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#d8483b" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#7b4818" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#d14829" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M40 31v9M26 47v-7h28v7M35 22h10v9H35z M21 47h10v9H21z M49 47h10v9H49z" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>rusa — A parse tree shaped like antlers</title>
+  <path stroke="#99512D" stroke-width="7" fill="none" d="M47 63 24 42 15 12M25 42 8 36M20 26 31 14M53 63 76 42 85 12M75 42 92 36M80 26 69 14"/>
+  <path fill="#CE8336" d="M25 55 50 64 75 55 60 84 50 95 40 84Z"/>
+  <ellipse fill="#2E456A" cx="43" cy="74" rx="3" ry="3"/>
+  <ellipse fill="#2E456A" cx="57" cy="74" rx="3" ry="3"/>
+  <ellipse fill="#2E456A" cx="50" cy="87" rx="5" ry="5"/>
+  <ellipse fill="#64AE73" cx="15" cy="12" rx="6" ry="6"/>
+  <ellipse fill="#64AE73" cx="85" cy="12" rx="6" ry="6"/>
 </svg>
